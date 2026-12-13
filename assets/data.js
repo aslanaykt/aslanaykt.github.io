@@ -108,7 +108,7 @@ PROJECTS.forEach(p => { p.flow = FLOWS[p.id] || null; });
 const RESEARCH = {
   still: { h: 'Why a short reset, and why nothing is kept.', f: [
     ['2,335', 'people across 22 studies: short breaks raise energy and lower fatigue. The effect is small but reliable.', 'Albulescu et al. 2022, PLOS ONE', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9432722/'],
-    ['46%', 'feel uneasy exercising in front of their laptop webcam, and more than 6 in 10 worry about webcam privacy.', 'HP webcam survey, 2019', 'https://press.hp.com/us/en/press-releases/2019/awareness-of-webcam-hacking.html']],
+    ['55%', 'feel uneasy working out in view of their laptop webcam, and more than 6 in 10 worry about webcam privacy.', 'HP webcam survey, 2019', 'https://press.hp.com/us/en/press-releases/2019/awareness-of-webcam-hacking.html']],
     so: 'A two-minute reset instead of a long break. The camera image stays in the laptop and nothing is saved.' },
   hola: { h: 'Why the call says what is needed.', f: [
     ['', 'Interviews with flight attendants found that call buttons and interphones get in the way of crew awareness and of passing information on, mainly because of how the devices work.', 'Wong & Neustaedter 2017, CSCW', 'https://researchr.org/publication/WongN17'],
