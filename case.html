@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case · Aykut Aslan</title>
+<meta name="description" content="Case study by Aykut Aslan: product, interface and a working prototype you can try.">
+<meta property="og:title" content="Aykut Aslan · Case study">
+<meta property="og:description" content="Product, interface and a working prototype you can try.">
+<meta property="og:image" content="https://aslanaykt.github.io/pg/p04_s.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFEFEF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="case">
+<nav class="top">
+  <a class="brand" href="index.html"><b></b>Aykut Aslan</a>
+  <span class="mid" id="crumb">Case</span>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#try" data-k="try">Try it</a></div>
+</nav>
+<div id="prog"><i></i></div>
+<main id="case"></main>
+<a id="tryf" class="btn solid" href="#try">Try it live <span class="sq"></span></a>
+<div id="lb"><span class="x">Close ✕</span><span class="n mono"></span><button class="ar pv" type="button" aria-label="Previous page">←</button><button class="ar nx" type="button" aria-label="Next page">→</button><img alt=""></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+const id = new URLSearchParams(location.search).get('p') || 'still';
+const i = Math.max(0, PROJECTS.findIndex(p => p.id === id)), P = PROJECTS[i], N = PROJECTS[(i + 1) % PROJECTS.length];
+document.title = `${P.name} · ${P.tag} · Aykut Aslan`;
+$('#crumb').textContent = `${P.n} / 05 · ${P.name}`;
+const L = P.live, FL = P.flow, pad = n => String(n).padStart(2, '0');
+
+const ttl = n => n === P.pages[0] ? `${P.name}: ${P.tag}` : TITLES[n];
+const board = (n, k) => `<figure class="board rv" id="pg${k + 1}" data-k="${k}" data-full="pg/p${pad(n)}.jpg" tabindex="0" role="button" aria-label="${ttl(n)} · open full size"><img src="pg/p${pad(n)}_s.jpg" srcset="pg/p${pad(n)}_s.jpg 1440w, pg/p${pad(n)}.jpg 2880w" sizes="(max-width:1740px) 100vw, 1680px" alt="${ttl(n)}" ${n === P.pages[0] ? '' : 'loading="lazy"'}><span class="pg">${pad(k + 1)} / ${pad(P.pages.length)} · ${TITLES[n]}</span></figure>`;
+const clip = `<figure class="c-vid rv"><div class="fr"><video muted loop playsinline preload="none" poster="${P.poster}" data-src="${P.clip}"></video></div><figcaption><span class="sq"></span>Recorded from the live prototype.</figcaption></figure>`;
+
+const sw = `<nav class="pswitch" aria-label="Projects"><a class="all" href="index.html#work">← All projects</a><ol>${PROJECTS.map(q => `<li><a href="case.html?p=${q.id}"${q.id === P.id ? ' aria-current="page"' : ''}><span class="mono">${q.n}</span>${q.name}</a></li>`).join('')}</ol><a class="all" href="index.html#about">About me →</a></nav>`;
+$('#case').innerHTML = `
+${sw}
+<header class="c-head">
+  <div class="tl mono rv"><span>${P.n} / 05 · ${P.kind}</span><span>${P.year}</span></div>
+  <h1 data-split>${P.name}</h1>
+  <p class="tg rv">${P.tag}</p>
+</header>
+<section class="c-info">
+  <dl class="rv"><dt>Type</dt><dd>${P.field}</dd><dt>Year</dt><dd>${P.year}</dd><dt>Role</dt><dd>${P.role}</dd><dt>Prototype</dt><dd>${L.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label.split(' · ')[0]} ↗</a>`).join('<br>')}</dd></dl>
+  <div><p class="ld rv">${P.lead}</p>${P.note ? `<p class="nt rv">${P.note}</p>` : ''}<div class="acts rv"><a class="btn solid" href="#try">Try the prototype <span class="sq"></span></a></div></div>
+</section>
+<nav class="toc rv" aria-label="In this case"><span class="eb">In this case</span><ol>${P.pages.map((n, k) => `<li><a href="#pg${k + 1}"><span class="mono">${pad(k + 1)}</span>${TITLES[n]}</a></li>`).join('')}${FL ? `<li><a href="#flow"><span class="mono">↻</span>How it responds, step by step</a></li>` : ''}${P.research ? `<li><a href="#why"><span class="mono">◆</span>What research says</a></li>` : ''}<li><a href="#try"><span class="mono">▶</span>Try the live prototype</a></li></ol></nav>
+${FL ? `<section class="flow" id="flow" aria-label="How it responds">
+  <div class="fh"><div><div class="eb rv">How it responds</div><h2 data-split>${FL.h}</h2></div><p class="sub rv">Captured from the live prototype, step by step. Click a step, or let it play.</p></div>
+  <div class="fg ${FL.mode}">
+    <ol class="fl rv">${FL.steps.map((s, k) => `<li><button type="button" data-k="${k}"><span class="mono">${pad(k + 1)}</span><b>${s[0]}</b><span class="tx"><em>${FL.la}</em>${s[1]}</span>${s[3] ? `<span class="tx"><em>${FL.lb || 'The driver'}</em>${s[3]}</span>` : ''}${s[4] ? `<span class="ctl mono">In control · ${s[4]}</span>` : ''}<i></i></button></li>`).join('')}</ol>
+    <div class="fs rv">${FL.steps.map((s, k) => FL.mode === 'pair' ? `<figure data-k="${k}"><img class="pa" src="flow/${s[2]}a.jpg" alt="${FL.la}: ${s[0]}" loading="lazy"><span class="link"><b></b></span><img class="pb" src="flow/${s[2]}b.jpg" alt="${FL.lb}: ${s[0]}" loading="lazy"></figure>` : `<figure data-k="${k}"><img src="flow/${s[2]}.jpg" alt="${FL.la}: ${s[0]}" loading="lazy"></figure>`).join('')}</div>
+  </div>
+</section>` : ''}
+${P.research ? `<section class="why" id="why" aria-label="What research says">
+  <div class="fh"><div><div class="eb rv">What research says</div><h2 data-split>${P.research.h}</h2></div><p class="sub rv">Published studies, not my own test. Each finding links to its source.</p></div>
+  <div class="wg">${P.research.f.map(([n, t, s, u]) => `<article class="rv">${n ? `<b>${n}</b>` : ''}<p>${t}</p><a href="${u}" target="_blank" rel="noopener">${s} ↗</a></article>`).join('')}<article class="so rv"><span class="eb">So in the design</span><p>${P.research.so}</p></article></div>
+</section>` : ''}
+<p class="bhint">Tap a page to see it full size · swipe sideways</p>
+<section class="boards">
+  ${P.pages.map((n, k) => board(n, k) + (n === P.vidAfter ? clip : '')).join('')}
+</section>
+${P.gallery ? `<section class="gal"><div class="eb rv">Renders</div><h2 data-split>In the cabin.</h2><div class="gg">${P.gallery.map(([s, a, w]) => `<figure class="rv ${w}"><img src="${s}" alt="${P.name}: ${a}" loading="lazy"></figure>`).join('')}</div></section>` : ''}
+<section class="sec s-live" id="try">
+  <div class="lh"><div><div class="eb rv">Live prototype</div><h2 data-split>Try it here.</h2></div>${L.length > 1 ? `<div class="tabs rv">${L.map((l, k) => `<button data-k="${k}" class="${k ? '' : 'on'}"><span>${l.label.split(' · ')[0]}</span></button>`).join('')}</div>` : ''}</div>
+  <div class="device ${L[0].frame}" id="dev"><div class="vp"><iframe title="${L[0].label}" loading="lazy" ${L[0].allow ? `allow="${L[0].allow}"` : ''}></iframe>
+    <div class="gate" data-cur="Start"><video class="pv" muted loop playsinline preload="none" poster="${P.poster}" data-src="${P.clip}"></video><span class="mono">● Live · in your browser</span><span class="big">${TOUCH ? 'Tap to open the prototype' : 'Click to start the prototype'}</span></div></div></div>
+  <div class="lf"><p id="lnote">${L[0].note}</p><div class="tools"><button class="btn" id="lfs" type="button">Full screen ⤢</button><button class="btn" id="lrs" type="button">Restart ↺</button><a class="btn solid" id="lopen" href="${L[0].url}" target="_blank" rel="noopener">New tab ↗</a></div></div>
+</section>
+<a class="next2" href="case.html?p=${N.id}" data-label="${N.name.toUpperCase()}" data-cur="Next">
+  <div><span class="eb">Next project · ${N.n} / 05</span><h2>${N.name}</h2><span class="tg">${N.tag}</span></div>
+  <div class="im"><img src="${N.cover}_s.jpg" alt="${N.name}, cover page" loading="lazy"></div>
+</a>
+${sw.replace('class="pswitch"', 'class="pswitch bot"')}
+<footer class="end" id="contact" style="min-height:60svh">
+  <canvas class="field"></canvas>
+  <div class="row" style="margin-top:auto">
+    <p class="ask">Questions about ${P.name}? I would like to hear from you.</p>
+    <div class="ln"><a href="mailto:aykutaslan81@gmail.com"><span class="sq"></span>aykutaslan81@gmail.com</a><a href="https://www.linkedin.com/in/aykut-aslan-736221268" target="_blank" rel="noopener"><span class="sq"></span>LinkedIn ↗</a><a href="index.html"><span class="sq"></span>All projects</a></div>
+    <div class="cr mono">© 2026 Aykut Aslan</div>
+  </div>
+</footer>`;
+
+/* videos play only on screen */
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.15 });
+$$('video[data-src]').forEach(v => vio.observe(v));
+
+/* interaction steps: play while on screen, click to choose */
+const centerPill = () => document.querySelectorAll('.pswitch ol').forEach(ol => { const a = ol.querySelector('[aria-current]'); if (a && ol.scrollWidth > ol.clientWidth) { const r = a.getBoundingClientRect(), o = ol.getBoundingClientRect(); ol.scrollLeft += (r.left + r.width / 2) - (o.left + o.width / 2); } });
+centerPill(); document.fonts.ready.then(centerPill); addEventListener('load', centerPill);
+if (FL) {
+  const fb = $$('.flow .fl button'), ff = $$('.flow .fs figure'); let fk = 0, ft = null, fvis = false, fhold = false;
+  const DUR = 4200;
+  const show = k => { fk = (k + fb.length) % fb.length; fb.forEach((b, j) => { b.classList.toggle('on', j === fk); b.setAttribute('aria-pressed', j === fk); }); ff.forEach((f, j) => f.classList.toggle('on', j === fk)); fb[fk].querySelector('i').style.animation = 'none'; void fb[fk].offsetWidth; fb[fk].querySelector('i').style.animation = ''; };
+  const run = () => { clearInterval(ft); if (fvis && !fhold && !RM) ft = setInterval(() => show(fk + 1), DUR); $('.flow').classList.toggle('play', fvis && !fhold && !RM); };
+  fb.forEach(b => b.addEventListener('click', () => { show(+b.dataset.k); fhold = true; run(); }));
+  const fsec = $('.flow'); fsec.addEventListener('mouseenter', () => { fhold = true; run(); }); fsec.addEventListener('mouseleave', () => { fhold = false; run(); });
+  new IntersectionObserver(es => { fvis = es[0].isIntersecting; run(); }, { threshold: 0.35 }).observe(fsec);
+  show(0);
+}
+
+/* pages open at full resolution */
+const lb = $('#lb'), lbi = $('img', lb);
+const bs = $$('.board'); let cur = 0;
+const openLb = b => { cur = +b.dataset.k; lbi.src = b.dataset.full; lbi.alt = b.querySelector('img').alt; $('.n', lb).textContent = `${pad(cur + 1)} / ${pad(bs.length)} · ${TITLES[P.pages[cur]]}`; lb.scrollTo(0, 0); lb.classList.add('on'); document.body.style.overflow = 'hidden'; };
+const step = d => openLb(bs[(cur + d + bs.length) % bs.length]);
+$('.ar.pv', lb).addEventListener('click', e => { e.stopPropagation(); step(-1); }); $('.ar.nx', lb).addEventListener('click', e => { e.stopPropagation(); step(1); });
+addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+$$('.board').forEach(b => { b.addEventListener('click', () => openLb(b)); b.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openLb(b))); });
+const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; };
+lb.addEventListener('click', close); addEventListener('keydown', e => e.key === 'Escape' && close());
+
+/* live prototype: the real page, scaled into a device */
+const dev = $('#dev'), vp = $('.vp', dev), fr = $('iframe', dev); let li = 0;
+const NATIVE = { laptop: [1440, 900], tablet: [1194, 834], screen: [1440, 900] };
+function fit() { const [w] = NATIVE[L[li].frame] || NATIVE.screen; const r = vp.getBoundingClientRect(); const s = r.width / w; fr.style.width = w + 'px'; fr.style.height = (r.height / s) + 'px'; fr.style.transform = `scale(${s})`; }
+function startLive() { if (innerWidth < 700) { window.open(L[li].url, '_blank', 'noopener'); return; } if (!fr.src || fr.dataset.k != li) { fr.src = L[li].url; fr.dataset.k = li; } dev.classList.add('live'); fit(); }
+$('.gate', dev).addEventListener('click', startLive);
+dev.style.maxWidth = L[0].frame === 'tablet' ? '1100px' : '1280px';
+$$('.s-live .tabs button').forEach(b => b.addEventListener('click', () => { li = +b.dataset.k; $$('.s-live .tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#lnote').textContent = L[li].note; $('#lopen').href = L[li].url; dev.classList.remove('live'); fr.removeAttribute('src'); fr.title = L[li].label; }));
+addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => setTimeout(fit, 60)); fit();
+$('#lrs').addEventListener('click', () => { if (!dev.classList.contains('live')) return startLive(); const s = fr.src; fr.src = 'about:blank'; setTimeout(() => fr.src = s, 50); });
+$('#lfs').addEventListener('click', () => { if (innerWidth < 700) return window.open(L[li].url, '_blank', 'noopener'); startLive(); (vp.requestFullscreen || vp.webkitRequestFullscreen || (() => {})).call(vp); });
+
+/* reading progress, current page in the nav, floating try button */
+const boards = $$('.board'), prog = $('#prog i'), tryf = $('#tryf'), crumb = $('#crumb'); let lastK = -1;
+onFrame(() => {
+  const bs = $('.boards').getBoundingClientRect(), p = clamp((innerHeight * 0.5 - bs.top) / bs.height);
+  prog.style.transform = `scaleX(${p})`;
+  let k = -1; boards.forEach((b, j) => { if (b.getBoundingClientRect().top < innerHeight * 0.5) k = j; });
+  if (k !== lastK) { lastK = k; crumb.textContent = k < 0 ? `${P.n} / 05 · ${P.name}` : `${P.name} · ${pad(k + 1)} / ${pad(boards.length)} · ${TITLES[P.pages[k]]}`; }
+  const tr = $('#try').getBoundingClientRect();
+  tryf.classList.toggle('on', scrollY > innerHeight * 0.7 && tr.top > innerHeight * 0.9);
+  /* the device rises into place as you reach it */
+  if (!RM) { const r = dev.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight * 0.75)); dev.style.transform = `perspective(1600px) rotateX(${(1 - q) * 14}deg) scale(${0.9 + q * 0.1})`; dev.style.opacity = 0.3 + q * 0.7; }
+});
+
+const F = new Field($('footer.end canvas.field')); onFrame((n, t) => F.tick(t));
+onFrame(() => { const tr = $('#try').getBoundingClientRect(); navMark(tr.top < innerHeight * 0.5 && tr.bottom > 0 ? 'try' : null); });
+reveals($('#case'));
+})();
+</script>
+</body>
+</html>
