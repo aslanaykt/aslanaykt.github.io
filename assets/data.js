@@ -115,8 +115,8 @@ const RESEARCH = {
     ['', 'A follow-up study turned the same interviews into design suggestions for crew communication tools.', 'Singhal, Wong & Neustaedter 2018, IJMHCI', 'https://ideas.repec.org/a/igg/jmhci0/v10y2018i2p31-56.html']],
     so: 'The call says what is needed and reaches the crew tablet, so the crew can set priorities before walking.' },
   axentra: { h: 'Why Recall is a key, and a mission takes two steps.', f: [
-    ['1.9–25.7 s', 'is how long drivers took to take back control from automation. The authors advise designing for the whole range, not the average.', 'Eriksson & Stanton 2017, Human Factors', 'https://eprints.soton.ac.uk/403717/'],
-    ['2.5 s', 'is the median takeover time in urgent situations across studies, and it can reach 15 s.', 'Eriksson & Stanton review, as cited in Eriksson et al.', 'https://eprints.soton.ac.uk/428188/1/ErikssonEtAl_RollingOutTheCarpet_unmarked_1_.pdf']],
+    ['1.9–25.7 s', 'is how long drivers took to take back control from automation. The authors advise designing for the whole range, not the average.', 'Eriksson & Stanton 2017, Human Factors', 'https://doi.org/10.1177/0018720816685832'],
+    ['', 'Drivers busy with a secondary task, such as reading, took longer to take back control, and their times varied more.', 'Eriksson & Stanton 2017, Human Factors', 'https://doi.org/10.1177/0018720816685832']],
     so: 'Recall is a physical key that is live at any moment. A mission starts only after two confirmations.' },
   vodoca: { h: 'Why the handlebar shows one thing at a time.', f: [
     ['2 s', 'is the longest a single glance away from the road should last, and a whole task should stay under 12 s.', 'NHTSA driver distraction guidelines, 2013', 'https://www.transportation.gov/briefing-room/us-dot-releases-guidelines-minimize-vehicle-distractions'],
