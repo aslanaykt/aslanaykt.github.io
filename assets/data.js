@@ -1,5 +1,5 @@
 /* All text comes from the portfolio. Nothing here is invented. */
-const BASE = 'https://aslanaykt.github.io/';
+const BASE = '/';   /* all prototypes live next to this site */
 const PROJECTS = [
 {
   id: 'still', n: '01', name: 'Still', tag: 'It sees you. It doesn’t keep you.',
@@ -25,7 +25,7 @@ const PROJECTS = [
   lead: 'Axentra’s rear module detaches from the truck and works on its own inside the logistics yard. With one command and two confirmations from the cabin, it drives to the trailer, couples it and brings it back. The project designs that handover: the cabin, its screens and safety keys, and every moment where control passes between driver and machine.',
   note: 'Independent student concept, not affiliated with or endorsed by Polestar.',
   hero: 'img/ax_truck.jpg', clip: 'video/axentra.mp4', poster: 'video/axentra.jpg',
-  live: [{ label: 'Axentra cabin screens · live prototype', url: BASE + 'axentra/', frame: 'screen', note: 'One mission on the truck’s center screen. Step through it, and switch between the screens of the cabin.' }],
+  live: [{ label: 'Axentra cabin screens · live prototype', url: BASE + 'axentra/', frame: 'bare', max: 1240, ar: .68, note: 'One mission on the truck’s center screen. Step through it, and switch between the screens of the cabin.' }],
 },
 {
   id: 'vodoca', n: '04', name: 'Vodoca', tag: 'One glance, then the road.',
@@ -33,8 +33,8 @@ const PROJECTS = [
   role: 'Product, interface and two working prototypes', theme: 'light',
   lead: 'VODOCA is an electric urban commuter designed together with its interface. A context-aware handlebar display shows only what matters in the moment: speed, the next turn, who is calling. The companion app plans the ride and pairs once; then the phone stays in the pocket.',
   hero: 'img/vo_bike.jpg', clip: 'video/vodoca_h.mp4', poster: 'video/vodoca_h.jpg',
-  live: [{ label: 'Handlebar display · live prototype', url: BASE + 'vodoca/handlebar.html', frame: 'screen', note: 'Watch a full ride play, or step through the screens.' },
-         { label: 'Companion app · live prototype', url: BASE + 'vodoca/app.html', frame: 'screen', note: 'Plan the ride on the phone and send it to the handlebar.' }],
+  live: [{ label: 'Handlebar display · live prototype', url: BASE + 'vodoca/handlebar.html', frame: 'bare', max: 1320, ar: .46, note: 'A full ride plays by itself. Click the display to jump to the next moment.' },
+         { label: 'Companion app · live prototype', url: BASE + 'vodoca/app.html', frame: 'bare', phone: true, max: 1320, h: 870, note: 'Plan the ride on the phone and send it to the handlebar.' }],
 },
 {
   id: 'sola', n: '05', name: 'Sola', tag: 'Solar on idle water.',
@@ -42,7 +42,7 @@ const PROJECTS = [
   role: 'Idea from my R&D internship at B-Plas, 2023 · product, light language and working prototype, updated in 2026', theme: 'dark',
   lead: 'SOLA is a floating solar system for lakes and reservoirs: 8-module units join into a field, with a walkway deck for service by boat. Each module carries a light that shows where a problem is, readable from 30 m. The shore unit and tablet explain why, with one dial and one button that work in wet gloves.',
   hero: 'img/so_field.jpg', clip: 'video/sola.mp4', poster: 'video/sola.jpg',
-  live: [{ label: 'SOLA tablet · live prototype', url: BASE + 'sola/', frame: 'screen', note: 'One trip out, in four moments. Play the trip, or tap through it.' }],
+  live: [{ label: 'SOLA tablet · live prototype', url: BASE + 'sola/', frame: 'bare', max: 1320, ar: .62, note: 'One trip out, in four moments. Play the trip, or tap through it.' }],
 }];
 
 /* The case pages show the portfolio's own pages, in order, at full resolution.

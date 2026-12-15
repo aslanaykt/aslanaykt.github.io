@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#EFEFEF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body class="case">
 <nav class="top">
@@ -24,7 +24,7 @@
 <div id="prog"><i></i></div>
 <main id="case"></main>
 <div id="lb"><span class="x">Close ✕</span><span class="n mono"></span><button class="ar pv" type="button" aria-label="Previous page">←</button><button class="ar nx" type="button" aria-label="Next page">→</button><img alt=""></div>
-<script src="assets/data.js?v=8"></script>
+<script src="assets/data.js?v=9"></script>
 <script src="assets/site.js?v=5"></script>
 <script>
 (() => {
@@ -59,7 +59,7 @@ ${FL ? `<section class="flow" id="flow" aria-label="How it responds">
   <div class="fh"><div><div class="eb rv">How it responds</div><h2 data-split>${FL.h}</h2></div><p class="sub rv">Captured from the live prototype, step by step. Click a step, or let it play.</p></div>
   <div class="fg ${FL.mode}">
     <ol class="fl rv">${FL.steps.map((s, k) => `<li><button type="button" data-k="${k}"><span class="mono">${pad(k + 1)}</span><b>${s[0]}</b><span class="tx"><em>${FL.la}</em>${s[1]}</span>${s[3] ? `<span class="tx"><em>${FL.lb || 'The driver'}</em>${s[3]}</span>` : ''}${s[4] ? `<span class="ctl mono">In control · ${s[4]}</span>` : ''}<i></i></button></li>`).join('')}</ol>
-    <div class="fs rv">${FL.steps.map((s, k) => FL.mode === 'pair' ? `<figure data-k="${k}"><img class="pa" src="flow/${s[2]}a.jpg" alt="${FL.la}: ${s[0]}" loading="lazy"><span class="link"><b></b></span><img class="pb" src="flow/${s[2]}b.jpg" alt="${FL.lb}: ${s[0]}" loading="lazy"></figure>` : `<figure data-k="${k}"><img src="flow/${s[2]}.jpg" alt="${FL.la}: ${s[0]}" loading="lazy"></figure>`).join('')}</div>
+    <div class="fs rv">${FL.steps.map((s, k) => FL.mode === 'pair' ? `<figure data-k="${k}"><img class="pa" src="flow/${s[2]}a.webp" alt="${FL.la}: ${s[0]}" loading="lazy"><span class="link"><b></b></span><img class="pb" src="flow/${s[2]}b.webp" alt="${FL.lb}: ${s[0]}" loading="lazy"></figure>` : `<figure data-k="${k}"><img src="flow/${s[2]}.jpg" alt="${FL.la}: ${s[0]}" loading="lazy"></figure>`).join('')}</div>
   </div>
 </section>` : ''}
 <section class="sec s-live" id="try">
@@ -113,15 +113,20 @@ lb.addEventListener('click', close); addEventListener('keydown', e => e.key === 
 
 /* live prototype: the real page, scaled into a device */
 const dev = $('#dev'), vp = $('.vp', dev), fr = $('iframe', dev); let li = 0;
-const NATIVE = { laptop: [1440, 900], tablet: [1194, 834], screen: [1440, 900] };
-function fit() { const [w] = NATIVE[L[li].frame] || NATIVE.screen; const r = vp.getBoundingClientRect(); const s = r.width / w; fr.style.width = w + 'px'; fr.style.height = (r.height / s) + 'px'; fr.style.transform = `scale(${s})`; }
-function startLive() { if (innerWidth < 700) { window.open(L[li].url, '_blank', 'noopener'); return; } if (!fr.src || fr.dataset.k != li) { fr.src = L[li].url; fr.dataset.k = li; } dev.classList.add('live'); fit(); }
+/* 'bare' prototypes have no device around them: the page shows only the product, at its real size, and the frame grows with it */
+const NATIVE = { laptop: [1440, 900], tablet: [1194, 834] }, bare = () => L[li].frame === 'bare'; let ro = null;
+function fitBare() { const d = fr.contentDocument, w = d && d.querySelector('.wrap'), l = L[li], vw = vp.clientWidth; let h = l.h ? (vw <= 520 ? 700 : l.h) : (w && w.offsetHeight) || vw * l.ar; fr.style.cssText = `width:100%;height:${Math.ceil(h)}px`; vp.style.height = document.fullscreenElement === vp ? '' : Math.ceil(h) + 'px'; }
+fr.addEventListener('load', () => { if (!bare() || !fr.contentDocument) return; const w = fr.contentDocument.querySelector('.wrap'); if (ro) ro.disconnect(); if (w) { ro = new ResizeObserver(fitBare); ro.observe(w); } fitBare(); });
+function dress() { dev.className = `device ${L[li].frame}${L[li].phone ? ' phone' : ''}`; dev.style.maxWidth = (L[li].max || (L[li].frame === 'tablet' ? 1100 : 1280)) + 'px'; vp.style.height = ''; fr.style.cssText = ''; fit(); if (seen && (bare() || innerWidth >= 700)) startLive(); }
+function fit() { if (bare()) return fitBare(); const vw = vp.clientWidth, vh = vp.clientHeight; let [w] = NATIVE[L[li].frame] || NATIVE.laptop; if (L[li].frame === 'laptop') w = Math.max(1110, Math.min(1440, Math.round(vw * 1.15))); const s = vw / w; fr.style.width = w + 'px'; fr.style.height = (vh / s) + 'px'; fr.style.transform = `scale(${s})`; }
+let seen = false;
+function startLive() { if (innerWidth < 700 && !bare()) { window.open(L[li].url, '_blank', 'noopener'); return; } if (!fr.src || fr.dataset.k != li) { fr.src = L[li].url + (bare() ? '?embed' : ''); fr.dataset.k = li; } dev.classList.add('live'); fit(); }
 $('.gate', dev).addEventListener('click', startLive);
-dev.style.maxWidth = L[0].frame === 'tablet' ? '1100px' : '1280px';
-$$('.s-live .tabs button').forEach(b => b.addEventListener('click', () => { li = +b.dataset.k; $$('.s-live .tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#lnote').textContent = L[li].note; $('#lopen').href = L[li].url; dev.classList.remove('live'); fr.removeAttribute('src'); fr.title = L[li].label; }));
-addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => setTimeout(fit, 60)); fit();
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { seen = true; o.disconnect(); if (bare() || innerWidth >= 700) startLive(); } }, { rootMargin: '250px' }).observe(dev);
+$$('.s-live .tabs button').forEach(b => b.addEventListener('click', () => { li = +b.dataset.k; $$('.s-live .tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#lnote').textContent = L[li].note; $('#lopen').href = L[li].url; fr.title = L[li].label; if (!bare()) fr.removeAttribute('src'); dress(); }));
+addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => setTimeout(fit, 60)); dress();
 $('#lrs').addEventListener('click', () => { if (!dev.classList.contains('live')) return startLive(); const s = fr.src; fr.src = 'about:blank'; setTimeout(() => fr.src = s, 50); });
-$('#lfs').addEventListener('click', () => { if (innerWidth < 700) return window.open(L[li].url, '_blank', 'noopener'); startLive(); (vp.requestFullscreen || vp.webkitRequestFullscreen || (() => {})).call(vp); });
+$('#lfs').addEventListener('click', () => { if (innerWidth < 700 && !bare()) return window.open(L[li].url, '_blank', 'noopener'); startLive(); (vp.requestFullscreen || vp.webkitRequestFullscreen || (() => {})).call(vp); });
 
 /* reading progress, current page in the nav, floating try button */
 const boards = $$('.board'), prog = $('#prog i'), crumb = $('#crumb'); let lastK = -1;
@@ -131,8 +136,8 @@ onFrame(() => {
   let k = -1; boards.forEach((b, j) => { if (b.getBoundingClientRect().top < innerHeight * 0.5) k = j; });
   if (k !== lastK) { lastK = k; crumb.textContent = k < 0 ? `${P.n} / 05 · ${P.name}` : `${P.name} · ${pad(k + 1)} / ${pad(boards.length)} · ${TITLES[P.pages[k]]}`; }
   const tr = $('#try').getBoundingClientRect();
-  /* the device rises into place as you reach it */
-  if (!RM) { const r = dev.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight * 0.75)); dev.style.transform = `perspective(1600px) rotateX(${(1 - q) * 14}deg) scale(${0.9 + q * 0.1})`; dev.style.opacity = 0.3 + q * 0.7; }
+  /* the prototype fades in as you reach it, always straight */
+  if (!RM) dev.style.opacity = clamp((innerHeight - dev.getBoundingClientRect().top) / (innerHeight * 0.3));
 });
 
 const F = new Field($('footer.end canvas.field')); onFrame((n, t) => F.tick(t));

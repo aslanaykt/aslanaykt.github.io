@@ -554,3 +554,19 @@ nav.top.bar-d{background:#0A0A0B}
 #intro .il .eb{font-family:U,system-ui,sans-serif;font-size:clamp(20px,2vw,30px);font-weight:500;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
 #intro .il .eb::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:12px;vertical-align:.12em}
 #intro{padding-bottom:clamp(90px,10vw,150px)}
+
+/* v11 prototypes without a device around them; flow pictures are cut out, their shadow is real */
+.device.bare{background:none;padding:0;border-radius:0;box-shadow:none}
+.device.bare .vp{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}
+.device.bare .gate{display:none}
+.device.bare iframe{position:relative;width:100%;background:transparent;color-scheme:normal}
+.device.bare .vp:fullscreen{display:grid;align-items:center;overflow:auto;background:var(--bg);padding:24px}
+.flow .pair .fs{background:var(--bg);border-radius:0;overflow:visible}
+.flow .pair .fs figure{padding:10px 24px 56px}
+@media(max-width:900px){.flow .pair .fs{box-shadow:none}.flow .pair .fs figure{padding:14px 10px 34px}}
+@media(max-width:520px){.device.bare.phone iframe{border:8px solid #0C0C0D;border-radius:44px;box-sizing:border-box}}
+.flow .pair .pa{filter:drop-shadow(0 22px 22px rgba(0,0,0,.24))}
+.flow .pair .pb{filter:drop-shadow(0 20px 20px rgba(0,0,0,.26))}
+@media(max-width:1500px){.device.laptop{width:92%}}
+/* over a live prototype the page cursor steps aside */
+body:has(.device.live iframe:hover) #cur{opacity:0}
