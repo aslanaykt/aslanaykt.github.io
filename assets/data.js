@@ -29,7 +29,7 @@ const PROJECTS = [
 },
 {
   id: 'vodoca', n: '04', name: 'Vodoca', tag: 'One glance, then the road.',
-  kind: 'Urban e-commuter', field: 'Personal project · micromobility', year: '2026', type: 'Personal project',
+  kind: 'Urban e-commuter', field: 'Personal project · micromobility', year: '2025', type: 'Personal project',
   role: 'Product, interface and two working prototypes', theme: 'light',
   lead: 'VODOCA is an electric urban commuter designed together with its interface. A context-aware handlebar display shows only what matters in the moment: speed, the next turn, who is calling. The companion app plans the ride and pairs once; then the phone stays in the pocket.',
   hero: 'img/vo_bike.jpg', clip: 'video/vodoca_h.mp4', poster: 'video/vodoca_h.jpg',
