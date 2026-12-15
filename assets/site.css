@@ -528,3 +528,29 @@ p,dd,li{text-wrap:pretty}
 @media(max-width:700px){#work .whead,#process .phead{flex-direction:column;align-items:flex-start;gap:12px}#work .whead h2 br,#process .phead h2 br{display:inline}}
 @media(max-width:900px){#process .track{scroll-padding-inline:var(--pad)}#process .track>*{scroll-snap-align:start}}
 @media(max-width:900px){.pswitch ol li{flex:none}.pswitch ol::after{content:'';flex:0 0 1px}}
+
+/* ---- 2026-12-15: closing, with a space in 'thank you' and no empty band ---- */
+footer.end{min-height:auto;justify-content:flex-start;gap:clamp(60px,9vw,140px);padding:clamp(110px,12vw,180px) var(--pad) var(--pad)}
+footer.end .ty{display:block;white-space:nowrap;font-size:clamp(80px,15vw,260px);line-height:.85}
+footer.end .ty .o{vertical-align:-.02em}
+footer.end .row{border-top:1px solid rgba(242,242,242,.18);padding-top:28px;align-items:start}
+@media(max-width:560px){footer.end .ty{white-space:normal}}
+body.case footer.end{padding:clamp(56px,7vw,96px) var(--pad) var(--pad);gap:0}
+body.case footer.end .row{border-top:0;padding-top:0}
+#process a.step{color:inherit}
+/* sticky needs a body that is not its own scroll box: clip, not hidden */
+html,body{overflow-x:clip}
+#process .track::after{content:'';flex:none;width:calc(var(--pad) - 16px + 1px)}
+#intro .il{padding-top:.9em}
+#intro #stmt{margin-top:0}
+@media(max-width:900px){#intro .il{padding-top:0}}
+/* the section title already says live prototype; this label sat on top of the prototype's own text */
+.device .gate>.mono{display:none}
+/* ---- 2026-12-15: solid nav bar (blurred photos behind it made the links unreadable) ---- */
+nav.top.bar-l,nav.top.bar-d,body.case nav.top{-webkit-backdrop-filter:none;backdrop-filter:none}
+nav.top.bar-l,body.case nav.top{background:#EFEFEF}
+nav.top.bar-d{background:#0A0A0B}
+/* "How I work" reads as a section title, not a footnote */
+#intro .il .eb{font-family:U,system-ui,sans-serif;font-size:clamp(20px,2vw,30px);font-weight:500;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+#intro .il .eb::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:12px;vertical-align:.12em}
+#intro{padding-bottom:clamp(90px,10vw,150px)}

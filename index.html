@@ -6,7 +6,7 @@
 <title>Aykut Aslan · Industrial designer, moving toward the digital</title>
 <meta name="description" content="Five products, each designed together with its interface and each ending in a working prototype you can try. Portfolio of Aykut Aslan.">
 <meta property="og:title" content="Aykut Aslan · Portfolio">
-<meta property="og:description" content="Five products, six working prototypes, one process.">
+<meta property="og:description" content="Five products, each designed with the interface that runs on it.">
 <meta property="og:image" content="https://aslanaykt.github.io/pg/p04_s.jpg">
 <meta property="og:url" content="https://aslanaykt.github.io/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=10">
 </head>
 <body>
 <nav class="top">
@@ -30,27 +30,16 @@
     <div class="now mono"><span id="nowK">01 / 06 · live prototype</span><span class="t" id="nowT">Still · the two-minute reset</span></div>
     <h1 data-split>Aykut<span class="r2">Aslan</span></h1>
     <div class="foot">
-      <p class="rv">An industrial designer, moving toward the digital. Five products, each designed with the interface that runs on it, each ending in a prototype you can try.</p>
+      <p class="rv">An industrial designer, moving toward the digital. Five products, each designed with the interface that runs on it.</p>
       <div class="chips" id="chips"></div>
     </div>
   </div>
 </header>
 
 <section id="intro">
-  <aside class="hi rv" aria-label="About me, in short">
-    <img src="img/me_sq.jpg" alt="Aykut Aslan" width="480" height="480">
-    <p class="hn">Hello, I’m Aykut.</p>
-    <p class="hd">Industrial designer, Gazi University. Erasmus+ in an interactive design studio. UX/UI intern at Pep Team.</p>
-    <a class="hm" href="#about">More about me <span>↓</span></a>
-  </aside>
+  <div class="il"><div class="eb rv">How I work</div></div>
   <div>
-    <div class="eb rv">00 · How I work</div>
     <h2 id="stmt">What draws me is how a product behaves: how it senses, responds and speaks through screens, light and sound. I design every product around that interaction, and each project here ends as an interactive prototype you can try.</h2>
-  </div>
-  <div class="facts">
-    <div class="rv"><b data-count="5">0</b><span>products, each designed together with its interface</span></div>
-    <div class="rv"><b data-count="6">0</b><span>working prototypes, live in the browser</span></div>
-    <div class="rv"><b data-count="1">0</b><span>process: research, form, interface, prototype, evidence</span></div>
   </div>
 </section>
 
@@ -59,18 +48,6 @@
   <div class="plist" id="plist"></div>
 </section>
 
-<section id="process">
-  <div class="pin">
-    <div class="phead"><h2 data-split>One process,<br>five times.</h2><span class="eb rv">Research → evidence</span></div>
-    <div class="track" id="track">
-      <div class="step"><div class="im"><div class="big"><b>10.2 h</b><span>sitting on an average workday in Germany. STILL starts from a number, not a shape.</span></div></div><div class="k mono"><span>01</span><span>Research</span></div><h4>Find the real problem.</h4><p>Every project opens with sources: studies, reports, and the products already on the market, compared side by side.</p></div>
-      <div class="step"><div class="im lt"><img src="img/proc_sketch_ax.jpg" alt="Axentra sketches" loading="lazy"></div><div class="k mono"><span>02</span><span>Form</span></div><h4>Sketches find the form.</h4><p>References set the mood, sketches find the form. Axentra, from sketch to decision.</p></div>
-      <div class="step"><div class="im lt"><img src="img/proc_sketch_vo.jpg" alt="Vodoca sketches" loading="lazy"></div><div class="k mono"><span>03</span><span>Interface</span></div><h4>Wireframes find the hierarchy.</h4><p>Vodoca’s handlebar: three slots, one hero at a time, drawn on paper before any pixel.</p></div>
-      <div class="step"><div class="im"><video src="video/hola.mp4" poster="video/hola.jpg" muted loop playsinline preload="none" data-auto></video></div><div class="k mono"><span>04</span><span>Prototype</span></div><h4>It has to work.</h4><p>Each project ends as a working prototype in the browser. HOLA’s crew tablet, recorded live.</p></div>
-      <div class="step"><div class="im"><div class="big"><b>5</b><span>projects, each key decision checked against published studies. Sources on every case page.</span></div></div><div class="k mono"><span>05</span><span>Evidence</span></div><h4>Check it against research.</h4><p>Every prototype’s key decision is checked against published studies, with the numbers and sources on its page.</p></div>
-    </div>
-  </div>
-</section>
 
 <section id="about">
   <div class="ph rv"><canvas data-px="img/me.jpg"></canvas></div>
@@ -101,8 +78,8 @@
   </div>
 </footer>
 
-<script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/data.js?v=5"></script>
+<script src="assets/site.js?v=5"></script>
 <script>
 (() => {
 /* ---------- showreel: six live prototypes, as pixels ---------- */
@@ -137,10 +114,6 @@ onFrame(now => {
 /* ---------- statement: words light up as you read ---------- */
 const st = $('#stmt'); st.innerHTML = st.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); const ws = $$('.w', st);
 onFrame(() => { const r = st.getBoundingClientRect(), p = clamp((innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.3)); const k = Math.floor(p * ws.length * 1.08); ws.forEach((w, i) => w.classList.toggle('on', RM || i < k)); });
-/* counters */
-
-const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target); const b = e.target.querySelector('b'), n = +b.dataset.count, s = performance.now(); (function f(now) { const p = ease((now - s) / 1400); b.textContent = String(Math.round(n * p)).padStart(2, '0'); if (p < 1) requestAnimationFrame(f); })(s); }), { threshold: 0.6 });
-$$('.facts>div').forEach(d => cio.observe(d));
 
 /* ---------- projects: the portfolio's own cover pages ---------- */
 $('#plist').innerHTML = PROJECTS.map(p => `
@@ -154,26 +127,19 @@ $('#plist').innerHTML = PROJECTS.map(p => `
   </div>
   <a class="pv rv" href="case.html?p=${p.id}" data-label="${p.name.toUpperCase()}" data-cur="View case">
     <img src="${p.cover}_s.jpg" srcset="${p.cover}_s.jpg 1440w, ${p.cover}.jpg 2880w" sizes="(max-width:900px) 100vw, 64vw" alt="${p.name}, cover page" loading="lazy">
-    <video muted loop playsinline preload="none" poster="${p.poster}" data-src="${p.clip}"></video>
     <span class="rec"><span class="sq"></span>Live prototype</span>
   </a>
 </article>`).join('');
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src || v.getAttribute('src'); v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.2 });
-$$('.prow video, video[data-auto]').forEach(v => vio.observe(v));
+$$('video[data-auto]').forEach(v => vio.observe(v));
 const wide = () => innerWidth > 900;
 const pvs = $$('.prow .pv'); onFrame(() => { if (RM) return; pvs.forEach(a => { const r = a.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; a.style.setProperty('--py', ((r.top + r.height / 2) / innerHeight - 0.5) * -24 + 'px'); }); });
-
-/* ---------- process: pinned, moves sideways ---------- */
-const proc = $('#process'), track = $('#track');
-function sizeProc() { if (!wide()) { proc.style.height = ''; return; } proc.style.height = (track.scrollWidth - innerWidth + innerHeight * 1.4) + 'px'; }
-addEventListener('resize', sizeProc); setTimeout(sizeProc, 300); sizeProc();
-onFrame(() => { if (!wide()) return; const r = proc.getBoundingClientRect(), span = proc.offsetHeight - innerHeight, p = clamp(-r.top / span); track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth + 2 * parseFloat(getComputedStyle(track).paddingLeft || 0) * 0)}px)`; });
 
 /* ---------- footer field + nav ---------- */
 const F = new Field($('footer.end canvas.field')); onFrame((n, t) => F.tick(t));
 const secs = ['work', 'about', 'contact'].map(id => $('#' + id));
-onFrame(() => { const nav = $('nav.top'); let m = ''; [['intro', 'l'], ['work', 'l'], ['about', 'l'], ['process', 'd']].forEach(([id, c]) => { const r = $('#' + id).getBoundingClientRect(); if (r.top < 44 && r.bottom > 44) m = c; }); nav.classList.toggle('bar-l', m === 'l'); nav.classList.toggle('bar-d', m === 'd'); });
-onFrame(() => { let k = null; secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.4) k = s.id; }); if (k === null && $('#process').getBoundingClientRect().top < innerHeight * 0.4 && $('#process').getBoundingClientRect().bottom > 0) k = 'work'; navMark(k); });
+onFrame(() => { const nav = $('nav.top'); let m = ''; [['intro', 'l'], ['work', 'l'], ['about', 'l']].forEach(([id, c]) => { const r = $('#' + id).getBoundingClientRect(); if (r.top < 44 && r.bottom > 44) m = c; }); nav.classList.toggle('bar-l', m === 'l'); nav.classList.toggle('bar-d', m === 'd'); });
+onFrame(() => { let k = null; secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.4) k = s.id; }); navMark(k); });
 function clock() { const d = new Date(); $('#clock').textContent = `Mersin · TR · ${d.toLocaleTimeString('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' })}`; } clock(); setInterval(clock, 20000);
 })();
 </script>

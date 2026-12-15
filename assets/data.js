@@ -53,7 +53,7 @@ PROJECTS.forEach(p => { const [a, b, v] = BOARDS[p.id]; p.pages = []; for (let i
 /* Page titles, as printed on each portfolio page */
 const TITLES = {
   4: 'Overview', 5: 'We fold slowly, and nobody tells us.', 6: 'From sketch to companion.', 7: 'It slouches when you slouch.', 8: 'Your body, drawn as pixels.', 9: 'No camera? It shows you.', 10: 'Tap its head. The laptop resets.',
-  11: 'Overview', 12: 'From sketch to seat.', 13: 'One light, and nobody knows what it means.', 14: 'One touch says what. Light says it was heard.', 15: 'Built into the seat, not stuck on it.', 16: 'Open when the crew can answer.', 17: 'One task, one walk.', 18: 'One light. One walk.',
+  11: 'Overview', 12: 'One light, and nobody knows what it means.', 13: 'From sketch to seat.', 14: 'One touch says what. Light says it was heard.', 15: 'Built into the seat, not stuck on it.', 16: 'Open when the crew can answer.', 17: 'One task, one walk.', 18: 'One light. One walk.',
   19: 'Overview', 20: 'From sketch to decision.', 21: 'Command at hand.', 22: 'One mission, six screens.', 23: 'One decision. The module does the rest.', 24: 'One decision. One trailer exchange.', 25: 'Handing over control.',
   26: 'Overview', 27: 'From sketch to handlebar.', 28: 'One screen between the hands.', 29: 'Phone to plan, handlebar to ride.', 30: 'One commute, eyes on the road.',
   31: 'Overview', 32: 'From sketch to module.', 33: 'Served by boat, guided by light.', 34: 'Light shows where.', 35: 'The screen says why.' };
