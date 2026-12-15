@@ -37,7 +37,7 @@ const PROJECTS = [
          { label: 'Companion app · live prototype', url: BASE + 'vodoca/app.html', frame: 'screen', note: 'Plan the ride on the phone and send it to the handlebar.' }],
 },
 {
-  id: 'sola', n: '05', name: 'Sola', tag: 'Solar on water nobody uses.',
+  id: 'sola', n: '05', name: 'Sola', tag: 'Solar on idle water.',
   kind: 'Floating solar', field: 'Internship idea · energy', year: '2023 · 2026', type: 'Internship idea',
   role: 'Idea from my R&D internship at B-Plas, 2023 · product, light language and working prototype, updated in 2026', theme: 'dark',
   lead: 'SOLA is a floating solar system for lakes and reservoirs: 8-module units join into a field, with a walkway deck for service by boat. Each module carries a light that shows where a problem is, readable from 30 m. The shore unit and tablet explain why, with one dial and one button that work in wet gloves.',
