@@ -5,7 +5,7 @@ const PROJECTS = [
   id: 'still', n: '01', name: 'Still', tag: 'It sees you. It doesn’t keep you.',
   kind: 'Desk companion', field: 'Personal project · interactive media', year: '2026', type: 'Personal project',
   role: 'Solo · concept, interaction design, form and working prototype', theme: 'dark',
-  lead: 'STILL is a desk companion that sits beside your laptop. Through the camera it notices when you slouch and slouches with you, then guides a short pause to breathe and stretch. Tracking runs on the device, and nothing is kept.',
+  lead: 'STILL is a desk companion that sits beside your laptop. Through your laptop’s camera it notices when you slouch and slouches with you, then guides a short pause to breathe and stretch. Tracking runs on the device, and nothing is kept.',
   hero: 'img/still_hero.jpg', clip: 'video/still.mp4', poster: 'video/still.jpg',
   live: [{ label: 'STILL · live prototype', url: '/still/', frame: 'laptop', note: 'Runs in the browser, tracking on the device. Open it on a laptop with a camera.', allow: 'camera' }],
 },
