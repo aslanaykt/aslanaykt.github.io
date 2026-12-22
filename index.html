@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=13">
 </head>
 <body>
 <nav class="top">
@@ -28,7 +28,7 @@
   <div class="shade"></div>
   <div class="hgrid">
     <div class="now mono"><span id="nowK">01 / 06 · live prototype</span><span class="t" id="nowT">Still · the two-minute reset</span></div>
-    <h1 data-split>Aykut<span class="r2">Aslan</span></h1>
+    <h1 aria-label="Aykut Aslan" data-split>Aykut<span class="r2">Aslan</span></h1>
     <div class="foot">
       <p class="rv">An industrial designer, moving toward the digital. Five products, each designed with the interface that runs on it.</p>
       <div class="chips" id="chips"></div>
@@ -39,13 +39,14 @@
 <section id="intro">
   <div class="il"><div class="eb rv">How I work</div></div>
   <div>
-    <h2 id="stmt">What draws me is how a product behaves: how it senses, responds and speaks through screens, light and sound. I design every product around that interaction, and each project here ends as an interactive prototype you can try.</h2>
+    <h2 id="stmt">What draws me is how a product behaves: how it senses, responds and speaks through screens, light and sound. I&nbsp;design every product around that interaction, and each project here ends as an interactive prototype you can try.</h2>
   </div>
 </section>
 
 <section id="work">
-  <div class="whead"><h2 data-split>Selected work</h2><span class="eb rv">Five projects · 2025 – 2026</span></div>
+  <div class="whead"><h2 data-split>Selected work</h2><span class="eb rv">Five projects · 2023 – 2026</span></div>
   <div class="plist" id="plist"></div>
+  <div class="pmore"><p class="ainote">The concept, interaction and design decisions are mine. The code was generated with AI tools under my direction; I tested and reviewed the results.</p><div class="acts"><a class="btn" href="prototypes.html">All live prototypes</a><a class="btn" href="evaluation.html">How I checked them</a></div></div>
 </section>
 
 
@@ -57,7 +58,7 @@
     <p class="st rv"><b>An industrial designer, moving toward the digital.</b> I studied industrial design at Gazi University and spent an Erasmus+ year in an interactive industrial design studio. Today I design the product and the interface as one thing.</p>
     <div class="cv rv">
       <div><h5 class="eb">Education</h5><p>Gazi University<br><span>B.Sc. Industrial Design · 2020 – 2025</span><br><br>Erasmus+ Interactive Industrial Design Studio<br><span>Univ. of Beira Interior · Univ. of Alicante · 2023 – 2024</span></p></div>
-      <div><h5 class="eb">Skills</h5><p>User research · usability testing<br>UI and HMI design · prototyping<br>Figma · Blender · Fusion 360 · CATIA<br>SolidWorks · Photoshop · Vizcom<br>HTML · CSS · JavaScript for the prototypes</p><br><h5 class="eb">Languages</h5><p>Turkish native · English B2 · German beginner</p></div>
+      <div><h5 class="eb">Skills</h5><p>User research · usability testing<br>UI and HMI design · prototyping<br>Figma · Blender · Fusion 360 · CATIA<br>SolidWorks · Photoshop · Vizcom<br>Vibe coding · Claude Code · Antigravity</p><br><h5 class="eb">Languages</h5><p>Turkish native · English B2 · German beginner</p></div>
     </div>
     <div class="xp rv">
       <div><b>Pep Team</b><span>UX/UI design intern. User research and usability evaluations, low- and high-fidelity wireframes and Figma prototypes, UI refined with the developers through testing.</span><em>2024</em></div>
@@ -72,42 +73,44 @@
   <canvas class="field"></canvas>
   <div class="ty" data-split>thank y<span class="o"></span>u</div>
   <div class="row">
-    <p class="ask rv">Building something that senses and responds? I would like to hear about it.</p>
+    <p class="ask rv">Building something that senses and responds? I&nbsp;would like to hear about it.</p>
     <div class="ln rv"><a href="mailto:aykutaslan81@gmail.com"><span class="sq"></span>aykutaslan81@gmail.com</a><a href="https://www.linkedin.com/in/aykut-aslan-736221268" target="_blank" rel="noopener"><span class="sq"></span>LinkedIn ↗</a><a href="https://github.com/aslanaykt" target="_blank" rel="noopener"><span class="sq"></span>GitHub ↗</a></div>
     <div class="cr mono">Mersin, Türkiye<br>© 2026 Aykut Aslan</div>
   </div>
 </footer>
 
-<script src="assets/data.js?v=10"></script>
-<script src="assets/site.js?v=5"></script>
+<script src="assets/data.js?v=13"></script>
+<script src="assets/site.js?v=13"></script>
 <script>
 (() => {
 /* ---------- showreel: six live prototypes, as pixels ---------- */
 const reel = [
-  ['still', 'video/still.mp4', 'Still · the two-minute reset'],
-  ['hola', 'video/hola.mp4', 'Hola · crew tablet, one walk'],
-  ['axentra', 'video/axentra.mp4', 'Axentra · handing over control'],
-  ['vodoca', 'video/vodoca_h.mp4', 'Vodoca · handlebar display'],
-  ['vodoca', 'video/vodoca_a.mp4', 'Vodoca · companion app'],
-  ['sola', 'video/sola.mp4', 'Sola · one trip out'],
+  ['still', 'video/reel_still.mp4?v=13', 'Still · the two-minute reset', { cells: 72, gain: 1.7, raw: true }],
+  ['hola', 'video/reel_hola.mp4?v=13', 'Hola · crew tablet, one walk', { cells: 290, gain: 8, inv: true, wide: true }],
+  ['axentra', 'video/reel_axentra.mp4?v=13', 'Axentra · handing over control', { cells: 140 }],
+  ['vodoca', 'video/vodoca_h.mp4?v=13', 'Vodoca · handlebar display', { cells: 170, gain: 3.4, at: 2, edge: true }],
+  ['vodoca', 'video/vodoca_a.mp4?v=13', 'Vodoca · companion app', { cells: 66 }],
+  ['sola', 'video/reel_sola.mp4?v=13', 'Sola · one trip out', { cells: 140, gain: 1.6 }],
 ];
-const hero = $('#hero'), cv = $('#reel'), D = new Dither(cv, { block: 7, on: 226, lens: TOUCH ? 0 : 180 });
+/* where a prototype sits: right of the name, clear of the menu, the label and the counter; the cabin plan runs above the name (on a phone: closer, past both edges) */
+const boxOf = o => { const W = cv.clientWidth, H = cv.clientHeight; return W < 900 ? (o.wide ? [-W * 1.25, H * .2, W * 3.5, H * .44] : [W * .05, H * .17, W * .9, H * .5]) : o.wide ? [W * .04, H * .19, W * .92, H * .27] : [W * .45, H * .18, W * .51, H * .68]; };
+const hero = $('#hero'), cv = $('#reel'), D = new Reel(cv, TOUCH ? 0 : 170);
 const vids = reel.map(([k, src], i) => { const v = document.createElement('video'); v.className = 'vid'; v.muted = true; v.playsInline = true; v.loop = true; v.preload = i < 2 ? 'auto' : 'metadata'; v.src = src; v.setAttribute('muted', ''); hero.appendChild(v); return v; });
-$('#chips').innerHTML = reel.map(([k, , t], i) => `<button class="chip" data-i="${i}" data-cur="${t.split(' · ')[0]}"><i><b></b></i>${String(i + 1).padStart(2, '0')}</button>`).join('');
+$('#chips').innerHTML = reel.map(([k, , t], i) => `<button class="chip" data-i="${i}" data-cur="${t.split(' · ')[0]}" aria-label="Show ${t}"><i><b></b></i>${String(i + 1).padStart(2, '0')}</button>`).join('');
 const chips = $$('.chip'); let cur = 0, t0 = performance.now(); const DUR = 5200;
-function go(i) { vids[cur].pause(); cur = (i + reel.length) % reel.length; t0 = performance.now(); const v = vids[cur]; v.currentTime = 0; v.play().catch(() => {}); D.glitch = 1; $('#nowK').textContent = `${String(cur + 1).padStart(2, '0')} / 06 · live prototype`; $('#nowT').textContent = reel[cur][2]; chips.forEach((c, j) => c.classList.toggle('on', j === cur)); vids[(cur + 1) % reel.length].preload = 'auto'; }
+function go(i) { vids[cur].pause(); cur = (i + reel.length) % reel.length; t0 = performance.now(); const v = vids[cur], at = reel[cur][3].at || 4, still = () => { v.currentTime = at; }; if (RM) { if (v.readyState) still(); else v.addEventListener('loadedmetadata', still, { once: true }); } else { v.currentTime = 0; v.play().catch(e => { if (e.name === 'NotAllowedError') still(); }); } D.glitch = RM ? 0 : 1; $('#nowK').textContent = `${String(cur + 1).padStart(2, '0')} / 06 · live prototype`; $('#nowT').textContent = reel[cur][2]; chips.forEach((c, j) => { c.classList.toggle('on', j === cur); c.setAttribute('aria-pressed', j === cur); }); vids[(cur + 1) % reel.length].preload = 'auto'; }
 chips.forEach(c => c.addEventListener('click', () => go(+c.dataset.i)));
 cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); D.mx = e.clientX - r.left; D.my = e.clientY - r.top; if (D.lx < -900) { D.lx = D.mx; D.ly = D.my; } });
 cv.addEventListener('pointerleave', () => { D.mx = D.my = -999; });
 cv.addEventListener('click', () => { const k = reel[cur][0]; Curtain.close(k.toUpperCase(), () => location.href = `case.html?p=${k}`); });
 addEventListener('resize', () => D.resize());
 go(0);
-let heroVis = true; new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis) vids[cur].play().catch(() => {}); else vids[cur].pause(); }).observe(hero);
+let heroVis = true, drawn = 0; new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis && !RM) vids[cur].play().catch(() => {}); else vids[cur].pause(); }).observe(hero);
 onFrame(now => {
   if (!heroVis) return;
-  const p = (now - t0) / DUR; if (p >= 1) go(cur + 1);
+  const p = RM ? 1 : (now - t0) / DUR; if (p >= 1 && !RM) go(cur + 1);
   chips.forEach((c, j) => c.querySelector('b').style.transform = `scaleX(${j < cur ? 1 : j === cur ? clamp(p) : 0})`);
-  D.glitch *= 0.88; if (!D.draw(vids[cur], cur)) { D.c.fillStyle = '#0A0A0B'; D.c.fillRect(0, 0, D.W || 1, D.H || 1); }
+  D.glitch *= 0.88; if (now - drawn > 30) { drawn = now; if (!D.draw(vids[cur], boxOf(reel[cur][3]), reel[cur][3])) D.clear(); }
   const sc = clamp(-hero.getBoundingClientRect().top / innerHeight); $('#hero .hgrid').style.transform = `translateY(${sc * 120}px)`; $('#hero .hgrid').style.opacity = 1 - sc * 1.2;
 });
 
@@ -126,7 +129,7 @@ $('#plist').innerHTML = PROJECTS.map(p => `
     <div class="acts rv"><a class="btn solid" href="case.html?p=${p.id}" data-label="${p.name.toUpperCase()}" >View case <span class="sq"></span></a><a class="btn" href="${p.live[0].url}" target="_blank" rel="noopener">Open prototype ↗</a></div>
   </div>
   <a class="pv rv" href="case.html?p=${p.id}" data-label="${p.name.toUpperCase()}" data-cur="View case">
-    <img src="${p.cover}_s.jpg" srcset="${p.cover}_s.jpg 1440w, ${p.cover}.jpg 2880w" sizes="(max-width:900px) 100vw, 64vw" alt="${p.name}, cover page" loading="lazy">
+    <img src="${p.cover}_s.jpg?v=13" srcset="${p.cover}_s.jpg?v=13 1440w, ${p.cover}.jpg?v=13 2880w" sizes="(max-width:900px) 100vw, 64vw" alt="${p.name}, cover page" loading="lazy">
     <span class="rec"><span class="sq"></span>Live prototype</span>
   </a>
 </article>`).join('');

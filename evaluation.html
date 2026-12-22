@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the prototypes were checked · Aykut Aslan</title>
+<meta name="description" content="Task walkthroughs, a heuristic review and measured accessibility for the prototypes of five projects by Aykut Aslan.">
+<meta property="og:title" content="Aykut Aslan · How the prototypes were checked">
+<meta property="og:description" content="Task walkthroughs, a heuristic review and measured accessibility.">
+<meta property="og:image" content="https://aslanaykt.github.io/pg/p40_s.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFEFEF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=13">
+</head>
+<body class="case">
+<nav class="top">
+  <a class="brand" href="index.html"><b></b>Aykut Aslan</a>
+  <span class="mid">Evaluation</span>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="prototypes.html">Prototypes</a></div>
+</nav>
+<main id="case">
+<nav class="pswitch" aria-label="Pages"><a class="all" href="index.html#work">← All projects</a><a class="all" href="prototypes.html">Live prototypes →</a></nav>
+<header class="c-head">
+  <h1 class="long" data-split>How the prototypes were checked</h1>
+</header>
+<p class="ainote top">The concept, interaction and design decisions are mine. The code was generated with AI tools under my direction; I tested and reviewed the results.</p>
+<div id="pages"></div>
+<footer class="end" id="contact">
+  <canvas class="field"></canvas>
+  <div class="row">
+    <p class="ask">Questions about the prototypes? I&nbsp;would like to hear from you.</p>
+    <div class="ln"><a href="mailto:aykutaslan81@gmail.com"><span class="sq"></span>aykutaslan81@gmail.com</a><a href="prototypes.html"><span class="sq"></span>Live prototypes</a><a href="index.html"><span class="sq"></span>All projects</a></div>
+    <div class="cr mono">© 2026 Aykut Aslan</div>
+  </div>
+</footer>
+</main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Portfolio page, full size"><button class="x" type="button">Close ✕</button><span class="n mono"></span><button class="ar pv" type="button" aria-label="Previous page">←</button><button class="ar nx" type="button" aria-label="Next page">→</button><img alt=""></div>
+<script src="assets/data.js?v=13"></script>
+<script src="assets/read.js?v=13"></script>
+<script src="assets/site.js?v=13"></script>
+<script>
+(() => {
+$('#pages').innerHTML = pagesHTML([40, 41], n => TITLES[n]); initPages([40, 41]);
+const F = new Field($('footer.end canvas.field')); onFrame((n, t) => F.tick(t)); reveals();
+})();
+</script>
+</body>
+</html>
