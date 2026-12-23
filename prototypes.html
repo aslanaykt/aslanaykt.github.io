@@ -5,68 +5,116 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live prototypes · Aykut Aslan</title>
 <meta name="description" content="Six interactive prototypes by Aykut Aslan that run in the browser.">
+<meta property="og:title" content="Aykut Aslan · Live prototypes">
+<meta property="og:description" content="Six interactive prototypes from five projects. All of them run in the browser.">
+<meta property="og:image" content="https://aslanaykt.github.io/pg/p04_s.jpg">
+<meta property="og:url" content="https://aslanaykt.github.io/prototypes.html">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#EFEFEF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=13">
 <style>
-@font-face{font-family:U;src:url("fonts/Urbanist[wght].ttf") format("truetype");font-weight:100 900;font-display:swap}
-@font-face{font-family:M;src:url("fonts/B612Mono-Regular.ttf") format("truetype");font-display:swap}
-/* B612 Mono draws . , : ; and · at the left edge of a wide cell; these signs come from Urbanist, so nothing looks spaced out */
-@font-face{font-family:MP;src:url("fonts/Urbanist[wght].ttf") format("truetype");font-weight:800 900;font-display:swap;unicode-range:U+27,U+2C,U+2E,U+3A-3B,U+B7}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#EFEFEF;color:#141414;font:400 17px/1.5 U,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none} a:focus-visible{outline:2px solid #141414;outline-offset:3px}
-.mono{font:13px/1.5 MP,M,monospace;color:#5E5E5E;letter-spacing:.02em}
-nav,main{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3.2vw,48px)}
-nav{display:flex;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px} nav a{padding:10px 0} nav a:hover{text-decoration:underline}
-h1{font-weight:300;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.03em;margin:34px 0 20px}
-.in,.ai,.tx p{text-wrap:pretty}.in{max-width:62ch;font-size:19px} .ai{max-width:66ch;margin:14px 0 46px;color:#5E5E5E}
-article{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr) 190px;gap:36px;padding:30px 0;border-top:1px solid rgba(20,20,20,.16);align-items:start}
-.th img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid rgba(20,20,20,.12)}
-.cut img{border:0;border-radius:0}.ph{display:flex;justify-content:center}.ph img{width:auto;height:270px}
-h2{font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 10px}
-.try{margin-top:10px} .try b{font-weight:600} .tech{margin-top:14px}
-.go{display:grid;gap:8px} .b{border:1px solid #141414;padding:11px 14px;font-size:15px;font-weight:500} .b:hover{background:#141414;color:#F2F2F2} .f{background:#141414;color:#F2F2F2} .f:hover{background:#333}
-footer{border-top:1px solid rgba(20,20,20,.16);padding:26px 0 60px}
-@media(max-width:900px){article{grid-template-columns:1fr;gap:18px}.go{grid-template-columns:1fr}}
+/* the rows of the home page, with the running prototype as the picture */
+.c-head .tg{max-width:26em} .ainote.top{margin-bottom:clamp(36px,4vw,60px)}
+.prow{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:start}
+.prow h2{font-weight:400;font-size:clamp(44px,4.4vw,72px);letter-spacing:-.045em;line-height:.9;margin:clamp(18px,2.4vw,34px) 0 12px -.04em}
+.prow .ml{font-size:15px;line-height:1.5;margin-bottom:0} .prow .ml dt{padding-top:4px}
+.prow .pv{aspect-ratio:auto;transform:none}
+.prow .pv img{position:static;display:block;width:100%;height:auto}
+.prow .pv.line img{border:1px solid rgba(20,20,20,.12)}
+.prow .pv.cut img,.prow .pv.cut:hover img{border-radius:0;box-shadow:none;filter:drop-shadow(0 20px 20px rgba(0,0,0,.24))}
+.prow .pv.cut{padding:0 4%} .prow .pv.ph{padding:0;display:flex;justify-content:center} .prow .pv.ph img{width:auto;height:clamp(420px,38vw,600px)}
+@media(max-width:900px){.prow{grid-template-columns:1fr;gap:0}.prow .pv{margin-bottom:28px}.prow .pv.ph img{height:min(118vw,560px)}.prow .acts .btn{flex:1 1 auto;justify-content:center}}
 </style>
 </head>
-<body>
-<nav><a href="index.html">Aykut Aslan</a><a href="index.html#work">Portfolio</a></nav>
-<main>
-  <h1>Live prototypes</h1>
-  <p class="in">Six interactive prototypes from five projects. All of them run in the browser, with nothing to install.</p>
-  <p class="ai">The concept, interaction and design decisions are mine. The code was generated with AI tools under my direction; I tested and reviewed the results. <a href="evaluation.html" style="text-decoration:underline;text-underline-offset:3px;color:#141414">How I checked them</a></p>
-  <article>
-    <a class="th" href="/still/" aria-label="Open the Still prototype: Desk companion"><img src="video/still_ready.jpg" width="1200" height="750" alt="Still, the companion at the start of a reset" loading="lazy"></a>
-    <div class="tx"><p class="mono">01 / 06 · Desk companion</p><h2>Still</h2><p>A two-minute posture and breathing reset. The companion follows your body through the laptop camera.</p><p class="try"><b>Try this.</b> Open it on a laptop, allow the camera and slouch. Without a camera, the companion shows the exercises itself.</p><p class="mono tech">Camera · on-device pose tracking (MediaPipe)</p></div>
-    <div class="go"><a class="b f" href="/still/">Open prototype ↗</a><a class="b" href="case.html?p=still">Design process</a></div>
-  </article>
-  <article>
-    <a class="th" href="/hola/" aria-label="Open the Hola prototype: Crew tablet"><img src="video/hola.jpg" width="2388" height="1668" alt="Hola, Crew tablet" loading="lazy"></a>
-    <div class="tx"><p class="mono">02 / 06 · Crew tablet</p><h2>Hola</h2><p>Passenger requests arrive as a need, and the tablet turns them into one walk.</p><p class="try"><b>Try this.</b> Tap any gray seat and press a button as the passenger, or press Play demo.</p><p class="mono tech">Two linked views: passenger and crew</p></div>
-    <div class="go"><a class="b f" href="/hola/">Open prototype ↗</a><a class="b" href="case.html?p=hola">Design process</a></div>
-  </article>
-  <article>
-    <a class="th" href="/axentra/" aria-label="Open the Axentra prototype: Truck cabin screens"><img src="video/axentra.jpg" width="1760" height="800" alt="Axentra, Truck cabin screens" loading="lazy"></a>
-    <div class="tx"><p class="mono">03 / 06 · Truck cabin screens</p><h2>Axentra</h2><p>A driver sends an autonomous module to fetch a trailer and can recall it at any moment.</p><p class="try"><b>Try this.</b> Pull Module A down on the map, confirm the route and hold to start. Recall or stop it at any moment.</p><p class="mono tech">Mission states · two-step confirmation · exception handling</p></div>
-    <div class="go"><a class="b f" href="/axentra/">Open prototype ↗</a><a class="b" href="case.html?p=axentra">Design process</a></div>
-  </article>
-  <article>
-    <a class="th cut" href="/vodoca/handlebar.html" aria-label="Open the Vodoca prototype: Handlebar display"><img src="video/vodoca_h.webp" width="1200" height="565" alt="Vodoca, handlebar display while riding: next turn, speed, ride focus" loading="lazy"></a>
-    <div class="tx"><p class="mono">04 / 06 · Handlebar display</p><h2>Vodoca</h2><p>A display that shows one thing at a time while riding.</p><p class="try"><b>Try this.</b> A full ride plays by itself. Press the display to jump to the next moment.</p><p class="mono tech">Context-aware display states</p></div>
-    <div class="go"><a class="b f" href="/vodoca/handlebar.html">Open prototype ↗</a><a class="b" href="case.html?p=vodoca">Design process</a></div>
-  </article>
-  <article>
-    <a class="th cut ph" href="/vodoca/app.html" aria-label="Open the Vodoca prototype: Companion app"><img src="video/vodoca_a.webp" width="480" height="949" alt="Vodoca, companion app with the planned route to the campus" loading="lazy"></a>
-    <div class="tx"><p class="mono">05 / 06 · Companion app</p><h2>Vodoca</h2><p>Plan on the phone, then put it away.</p><p class="try"><b>Try this.</b> Plan a ride and send it to the handlebar.</p><p class="mono tech">Phone to handlebar flow</p></div>
-    <div class="go"><a class="b f" href="/vodoca/app.html">Open prototype ↗</a><a class="b" href="case.html?p=vodoca">Design process</a></div>
-  </article>
-  <article>
-    <a class="th" href="/sola/" aria-label="Open the Sola prototype: Service tablet"><img src="video/sola_views.jpg" width="1200" height="615" alt="Sola, service tablet, the platform on the water and the shore unit" loading="lazy"></a>
-    <div class="tx"><p class="mono">06 / 06 · Service tablet</p><h2>Sola</h2><p>Finds the module that needs service in a floating solar field and explains why.</p><p class="try"><b>Try this.</b> Play the trip, or tap through its four moments.</p><p class="mono tech">Four linked moments · tablet, water, shore unit</p></div>
-    <div class="go"><a class="b f" href="/sola/">Open prototype ↗</a><a class="b" href="case.html?p=sola">Design process</a></div>
-  </article>
-  <footer class="mono">aykutaslan81@gmail.com</footer>
+<body class="case">
+<nav class="top">
+  <a class="brand" href="index.html"><b></b>Aykut Aslan</a>
+  <span class="mid">Live prototypes</span>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact</a></div>
+</nav>
+<main id="case">
+<nav class="pswitch" aria-label="Pages"><a class="all" href="index.html#work">← All projects</a><a class="all" href="evaluation.html">Evaluation →</a></nav>
+<header class="c-head">
+  <h1 class="long" data-split>Live prototypes</h1>
+  <p class="tg rv">Six interactive prototypes from five projects. All of them run in the browser, with nothing to install.</p>
+</header>
+<p class="ainote top">The concept, interaction and design decisions are mine. The code was generated with AI tools under my direction; I tested and reviewed the results. <a href="evaluation.html" style="white-space:nowrap">How I checked them</a></p>
+<section class="plist" aria-label="Prototypes">
+<article class="prow">
+  <div class="pi">
+    <div class="num mono rv"><span>01 / 06</span><span>Desk companion</span></div>
+    <h2 data-split>Still</h2>
+    <p class="tg rv">A two-minute posture and breathing reset. The companion follows your body through the laptop camera.</p>
+    <dl class="ml rv"><dt>Try this</dt><dd>Open it on a laptop, allow the camera and slouch. Without a camera, the companion shows the exercises itself.</dd><dt>Inside</dt><dd>Camera · on-device pose tracking (MediaPipe)</dd></dl>
+    <div class="acts rv"><a class="btn solid" href="/still/" target="_blank" rel="noopener" aria-label="Open prototype: Still, Desk companion">Open prototype ↗</a><a class="btn" href="case.html?p=still" data-label="STILL">Design process <span class="sq"></span></a></div>
+  </div>
+  <a class="pv rv" href="/still/" target="_blank" rel="noopener" aria-label="Open the Still prototype: Desk companion" tabindex="-1"><img src="video/still_ready.jpg" width="1800" height="1125" alt="Still, the companion at the start of a reset"></a>
+</article>
+<article class="prow">
+  <div class="pi">
+    <div class="num mono rv"><span>02 / 06</span><span>Crew tablet</span></div>
+    <h2 data-split>Hola</h2>
+    <p class="tg rv">Passenger requests arrive as a need, and the tablet turns them into one walk.</p>
+    <dl class="ml rv"><dt>Try this</dt><dd>Tap any gray seat and press a button as the passenger, or press Play demo.</dd><dt>Inside</dt><dd>Two linked views: passenger and crew</dd></dl>
+    <div class="acts rv"><a class="btn solid" href="/hola/" target="_blank" rel="noopener" aria-label="Open prototype: Hola, Crew tablet">Open prototype ↗</a><a class="btn" href="case.html?p=hola" data-label="HOLA">Design process <span class="sq"></span></a></div>
+  </div>
+  <a class="pv rv line" href="/hola/" target="_blank" rel="noopener" aria-label="Open the Hola prototype: Crew tablet" tabindex="-1"><img src="video/hola_ready.jpg" width="1800" height="1191" alt="Hola, crew tablet with the cabin, the first task and the queue" loading="lazy"></a>
+</article>
+<article class="prow">
+  <div class="pi">
+    <div class="num mono rv"><span>03 / 06</span><span>Truck cabin screens</span></div>
+    <h2 data-split>Axentra</h2>
+    <p class="tg rv">A driver sends an autonomous module to fetch a trailer and can recall it at any moment.</p>
+    <dl class="ml rv"><dt>Try this</dt><dd>Pull Module A down on the map, confirm the route and hold to start. Recall or stop it at any moment.</dd><dt>Inside</dt><dd>Mission states · two-step confirmation · exception handling</dd></dl>
+    <div class="acts rv"><a class="btn solid" href="/axentra/" target="_blank" rel="noopener" aria-label="Open prototype: Axentra, Truck cabin screens">Open prototype ↗</a><a class="btn" href="case.html?p=axentra" data-label="AXENTRA">Design process <span class="sq"></span></a></div>
+  </div>
+  <a class="pv rv" href="/axentra/" target="_blank" rel="noopener" aria-label="Open the Axentra prototype: Truck cabin screens" tabindex="-1"><img src="video/axentra.jpg" width="1760" height="800" alt="Axentra, the screens of the truck cabin" loading="lazy"></a>
+</article>
+<article class="prow">
+  <div class="pi">
+    <div class="num mono rv"><span>04 / 06</span><span>Handlebar display</span></div>
+    <h2 data-split>Vodoca</h2>
+    <p class="tg rv">A display that shows one thing at a time while riding.</p>
+    <dl class="ml rv"><dt>Try this</dt><dd>A full ride plays by itself. Press the display to jump to the next moment.</dd><dt>Inside</dt><dd>Context-aware display states</dd></dl>
+    <div class="acts rv"><a class="btn solid" href="/vodoca/handlebar.html" target="_blank" rel="noopener" aria-label="Open prototype: Vodoca, Handlebar display">Open prototype ↗</a><a class="btn" href="case.html?p=vodoca" data-label="VODOCA">Design process <span class="sq"></span></a></div>
+  </div>
+  <a class="pv rv cut" href="/vodoca/handlebar.html" target="_blank" rel="noopener" aria-label="Open the Vodoca prototype: Handlebar display" tabindex="-1"><img src="video/vodoca_h.webp" width="1700" height="741" alt="Vodoca, handlebar display while riding: next turn, speed, ride focus" loading="lazy"></a>
+</article>
+<article class="prow">
+  <div class="pi">
+    <div class="num mono rv"><span>05 / 06</span><span>Companion app</span></div>
+    <h2 data-split>Vodoca</h2>
+    <p class="tg rv">Plan on the phone, then put it away.</p>
+    <dl class="ml rv"><dt>Try this</dt><dd>Plan a ride and send it to the handlebar.</dd><dt>Inside</dt><dd>Phone to handlebar flow</dd></dl>
+    <div class="acts rv"><a class="btn solid" href="/vodoca/app.html" target="_blank" rel="noopener" aria-label="Open prototype: Vodoca, Companion app">Open prototype ↗</a><a class="btn" href="case.html?p=vodoca" data-label="VODOCA">Design process <span class="sq"></span></a></div>
+  </div>
+  <a class="pv rv cut ph" href="/vodoca/app.html" target="_blank" rel="noopener" aria-label="Open the Vodoca prototype: Companion app" tabindex="-1"><img src="video/vodoca_a.webp" width="900" height="1904" alt="Vodoca, companion app with the planned route to the campus" loading="lazy"></a>
+</article>
+<article class="prow">
+  <div class="pi">
+    <div class="num mono rv"><span>06 / 06</span><span>Service tablet</span></div>
+    <h2 data-split>Sola</h2>
+    <p class="tg rv">Finds the module that needs service in a floating solar field and explains why.</p>
+    <dl class="ml rv"><dt>Try this</dt><dd>Play the trip, or tap through its four moments.</dd><dt>Inside</dt><dd>Four linked moments · tablet, water, shore unit</dd></dl>
+    <div class="acts rv"><a class="btn solid" href="/sola/" target="_blank" rel="noopener" aria-label="Open prototype: Sola, Service tablet">Open prototype ↗</a><a class="btn" href="case.html?p=sola" data-label="SOLA">Design process <span class="sq"></span></a></div>
+  </div>
+  <a class="pv rv" href="/sola/" target="_blank" rel="noopener" aria-label="Open the Sola prototype: Service tablet" tabindex="-1"><img src="flow/so_1.jpg" width="1800" height="916" alt="Sola, service tablet, the platform on the water and the shore unit" loading="lazy"></a>
+</article>
+</section>
+<footer class="end" id="contact">
+  <canvas class="field"></canvas>
+  <div class="row">
+    <p class="ask">Questions about the prototypes? I&nbsp;would like to hear from you.</p>
+    <div class="ln"><a href="mailto:aykutaslan81@gmail.com"><span class="sq"></span>aykutaslan81@gmail.com</a><a href="evaluation.html"><span class="sq"></span>How they were checked</a><a href="index.html"><span class="sq"></span>All projects</a></div>
+    <div class="cr mono">© 2026 Aykut Aslan</div>
+  </div>
+</footer>
 </main>
+<script src="assets/site.js?v=13"></script>
+<script>
+(() => { const F = new Field($('footer.end canvas.field')); onFrame((n, t) => F.tick(t)); reveals(); })();
+</script>
 </body>
 </html>
