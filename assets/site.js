@@ -179,7 +179,7 @@ function readHTML(n, name) {
 function pagesHTML(nums, titleOf) {
   return `<div class="vsw" role="group" aria-label="How to read the pages"><button type="button" data-v="read">Read as text</button><button type="button" data-v="pages">See the pages</button></div>
 <section class="boards">${nums.map((n, k) => `<div class="bp" id="pg${k + 1}">
-  <figure class="board rv" data-k="${k}" data-full="pg/p${pad2(n)}.jpg?v=13" tabindex="0" role="button" aria-label="${titleOf(n)} · open full size"><img src="pg/p${pad2(n)}_s.jpg?v=13" srcset="pg/p${pad2(n)}_s.jpg?v=13 1440w, pg/p${pad2(n)}.jpg?v=13 2880w" sizes="(max-width:1740px) 100vw, 1680px" alt="${titleOf(n)}" loading="lazy"></figure>
+  <figure class="board rv" data-k="${k}" data-full="pg/p${pad2(n)}.jpg?v=14" tabindex="0" role="button" aria-label="${titleOf(n)} · open full size"><img src="pg/p${pad2(n)}_s.jpg?v=14" srcset="pg/p${pad2(n)}_s.jpg?v=14 1440w, pg/p${pad2(n)}.jpg?v=14 2880w" sizes="(max-width:1740px) 100vw, 1680px" alt="${titleOf(n)}" loading="lazy"></figure>
   <article class="rd"><p class="k mono"><span>${pad2(k + 1)} / ${pad2(nums.length)}</span><button type="button" data-open="${k}">See the page ⤢</button></p>${readHTML(n, titleOf(n))}</article>
 </div>`).join('')}</section>`;
 }
@@ -197,36 +197,9 @@ function initPages(nums) {
   addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'Tab') { const F = $$('button', lb), k = F.indexOf(document.activeElement); e.preventDefault(); F[(k + (e.shiftKey ? F.length - 1 : 1)) % F.length].focus(); } });
 }
 
-/* ---------------- home opening: one prototype as squares, whole and in free space, with a lens that shows the real picture ---------------- */
-/* the outline of the handlebar display, in its own units (1200 × 522), and where it sits in the clip */
-const EDGE = { d: 'M253.8,9.6Q278,0 304,0L896,0Q922,0 946.2,9.6L1165,96.7Q1191,107 1192.5,135L1198.4,250Q1200,280 1178,300.4L963.9,498.9Q939,522 905,522L295,522Q261,522 236.1,498.9L22,300.4Q0,280 1.6,250L7.5,135Q9,107 35,96.7Z', x: 8 / 1336, y: 8 / 590, w: 1320 / 1336, h: 574.2 / 590 };
-class Reel {
-  constructor(cv, lens) { this.cv = cv; this.c = cv.getContext('2d'); this.small = document.createElement('canvas'); this.sx = this.small.getContext('2d', { willReadFrequently: true }); this.lens = lens; this.mx = this.my = this.lx = this.ly = -999; this.lr = 0; this.glitch = 0; }
-  resize() { const r = this.cv.getBoundingClientRect(), d = DPR(); this.W = Math.round(r.width * d); this.H = Math.round(r.height * d); this.cv.width = this.W; this.cv.height = this.H; this.d = d; }
-  clear() { this.c.fillStyle = '#0A0A0B'; this.c.fillRect(0, 0, this.W || 1, this.H || 1); }
-  /* box: [x, y, width, height] in CSS pixels · o.cells: squares across the prototype · o.inv: a light screen, shown dark · o.gain: contrast · o.edge: draw the outline of the display */
-  draw(v, box, o) {
-    if (!this.W || !this.H) this.resize(); if (!this.W || !this.H || !v || v.readyState < 2) return false;
-    const d = this.d, vw = v.videoWidth, vh = v.videoHeight, k = Math.min(box[2] / vw, box[3] / vh) * d, ow = vw * k, oh = vh * k, x0 = box[0] * d + (box[2] * d - ow) / 2, y0 = box[1] * d + (box[3] * d - oh) / 2;
-    /* o.raw: the prototype is made of squares already, so it is shown as it is */
-    if (o.raw && this.glitch < 0.05) { const c = this.c; this.clear(); c.save(); c.globalCompositeOperation = 'lighten'; c.imageSmoothingQuality = 'high'; c.drawImage(v, x0, y0, ow, oh); c.restore(); return true; }
-    const blk = Math.max(3 * d, ow / o.cells) * (1 + this.glitch * 3), w = Math.max(1, Math.round(ow / blk)), h = Math.max(1, Math.round(oh / blk)), bx = ow / w, by = oh / h;
-    if (this.small.width !== w || this.small.height !== h) { this.small.width = w; this.small.height = h; }
-    this.sx.imageSmoothingEnabled = true; this.sx.imageSmoothingQuality = 'high'; this.sx.drawImage(v, 0, 0, w, h);
-    if (o.edge) { const q = this.sx, sx = EDGE.w * w / 1200, sy = EDGE.h * h / 522; this.edge = this.edge || new Path2D(EDGE.d); q.save(); q.translate(EDGE.x * w, EDGE.y * h); q.scale(sx, sy); q.lineWidth = 1 / sx; q.strokeStyle = '#4A4A4A'; q.globalCompositeOperation = 'lighten'; q.stroke(this.edge); q.restore(); }
-    const src = this.sx.getImageData(0, 0, w, h).data, c = this.c, gap = Math.max(1, Math.round(blk * 0.14)), gain = o.gain || 1.25; this.clear(); c.fillStyle = '#E2E2E2';
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const i = (y * w + x) * 4; let l = (src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114) / 255; if (o.inv) l = 1 - l;
-      l = clamp((l - 0.075) * gain); if (l < 0.05) continue;
-      const s = Math.max(gap, Math.round((Math.min(bx, by) - gap) * Math.sqrt(l))); c.fillRect(Math.round(x0 + (x + 0.5) * bx - s / 2), Math.round(y0 + (y + 0.5) * by - s / 2), s, s);
-    }
-    this.lx += (this.mx - this.lx) * 0.18; this.ly += (this.my - this.ly) * 0.18;
-    const tr = this.mx > -900 ? this.lens * d : 0; this.lr += (tr - this.lr) * 0.12;
-    if (this.lr > 2) {
-      const R = this.lr, cx = this.lx * d, cy = this.ly * d, bs = 6 * d; c.save(); c.beginPath();
-      for (let yy = -R; yy < R; yy += bs) { const half = Math.sqrt(Math.max(0, R * R - (yy + bs / 2) * (yy + bs / 2))), a = Math.floor((cx - half) / bs) * bs, b = Math.ceil((cx + half) / bs) * bs; c.rect(a, Math.floor((cy + yy) / bs) * bs, b - a, bs); }
-      c.clip(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(v, x0, y0, ow, oh); c.restore();
-    }
-    return true;
-  }
+/* ---------------- large headings: the first letter itself, not its empty side, stands on the left edge ---------------- */
+function flush() {
+  const c = document.createElement('canvas').getContext('2d');
+  $$('.c-head h1,#work .whead h2,#about h2,footer.end .ty').forEach(e => { const s = getComputedStyle(e), t = e.textContent.trim()[0]; if (!t) return; c.font = `${s.fontWeight} 200px ${s.fontFamily}`; e.style.marginLeft = (c.measureText(t).actualBoundingBoxLeft / 200).toFixed(4) + 'em'; });
 }
+addEventListener('load', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(flush));

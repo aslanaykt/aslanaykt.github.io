@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0B'/%3E%3Crect x='2' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='5' y='2' width='1' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23F2F2F2'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Urbanist[wght].ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
 <nav class="top">
@@ -24,14 +24,12 @@
 </nav>
 
 <header id="hero">
-  <canvas id="reel" data-cur="View case"></canvas>
-  <div class="shade"></div>
+  <canvas id="reel" aria-hidden="true"></canvas>
   <div class="hgrid">
-    <div class="now mono"><span id="nowK">01 / 06 · live prototype</span><span class="t" id="nowT">Still · the two-minute reset</span></div>
     <h1 aria-label="Aykut Aslan" data-split>Aykut<span class="r2">Aslan</span></h1>
     <div class="foot">
       <p class="rv">An industrial designer, moving toward the digital. Five products, each designed with the interface that runs on it.</p>
-      <div class="chips" id="chips"></div>
+      <div class="now"><a id="now" href="case.html?p=still"><span class="k mono" id="nowK"></span><span class="t" id="nowT"></span></a><div class="chips" id="chips"></div></div>
     </div>
   </div>
 </header>
@@ -52,19 +50,25 @@
 
 <section id="about">
   <div class="ph rv"><canvas data-px="img/me.jpg"></canvas></div>
-  <div>
-    <div class="eb rv">About</div>
-    <h2 data-split>Hello, I’m Aykut.</h2>
-    <p class="st rv"><b>An industrial designer, moving toward the digital.</b> I studied industrial design at Gazi University and spent an Erasmus+ year in an interactive industrial design studio. Today I design the product and the interface as one thing.</p>
+  <div class="me">
+    <div>
+      <div class="eb rv">About</div>
+      <h2 data-split>Hello, I’m Aykut.</h2>
+      <p class="st rv"><b>An industrial designer, moving toward the digital.</b> I studied industrial design at Gazi University and spent an Erasmus+ year in an interactive industrial design studio. Today I design the product and the interface as one thing.</p>
+      <p class="st2 rv">One question runs through all of my work: once a person touches a product, how does it respond, and how do they know they have been understood? I want to keep working on it where physical form and digital behavior meet: in mobility, vehicle cabins and everyday devices.</p>
+    </div>
     <div class="cv rv">
-      <div><h5 class="eb">Education</h5><p>Gazi University<br><span>B.Sc. Industrial Design · 2020 – 2025</span><br><br>Erasmus+ Interactive Industrial Design Studio<br><span>Univ. of Beira Interior · Univ. of Alicante · 2023 – 2024</span></p></div>
-      <div><h5 class="eb">Skills</h5><p>User research · usability testing<br>UI and HMI design · prototyping<br>Figma · Blender · Fusion 360 · CATIA<br>SolidWorks · Photoshop · Vizcom<br>Vibe coding · Claude Code · Antigravity</p><br><h5 class="eb">Languages</h5><p>Turkish native · English B2 · German beginner</p></div>
+      <div><h3 class="eb">Education</h3><p>Gazi University<br><span>B.Sc. Industrial Design · 2020 – 2025</span></p><p>Erasmus+ Interactive Industrial Design Studio<br><span>Univ. of Beira Interior · Univ. of Alicante · 2023 – 2024</span></p></div>
+      <div><h3 class="eb">Skills</h3><p>User research · usability testing<br>User flows · wireframing · prototyping<br>UI and HMI design<br>Ergonomics · human-centered design</p></div>
+      <div><h3 class="eb">Tools</h3><p>Figma · Photoshop · Vizcom<br>Blender · Fusion 360 · CATIA · SolidWorks<br>Vibe coding · Claude Code · Antigravity</p></div>
+      <div><h3 class="eb">Languages</h3><p>Turkish <span>· native</span><br>English <span>· B2</span><br>German <span>· beginner</span></p></div>
     </div>
     <div class="xp rv">
-      <div><b>Pep Team</b><span>UX/UI design intern. User research and usability evaluations, low- and high-fidelity wireframes and Figma prototypes, UI refined with the developers through testing.</span><em>2024</em></div>
-      <div><b>B-Plas</b><span>R&amp;D and product design intern. Floating solar platform from concept to CAD in CATIA and a physical prototype: FDM printing and vacuum casting.</span><em>2023</em></div>
-      <div><b>ENTAK Accreditation Committee</b><span>Student representative in the national accreditation of industrial design education, for the Industrial Designers’ Society of Turkey.</span><em>2024 – 2026</em></div>
-      <div><b>Gazi Design Innovation Community</b><span>President. Design workshops and industry collaborations.</span><em>2023 – 2024</em></div>
+      <h3 class="eb">Experience</h3>
+      <div><b>Pepteam<i>UX/UI design intern</i></b><span>User research and usability evaluations, low- and high-fidelity wireframes and Figma prototypes, UI refined with the developers through testing.</span><em>2024</em></div>
+      <div><b>B-Plas<i>R&amp;D and product design intern</i></b><span>Floating solar platform from concept to CAD in CATIA and a physical prototype (FDM printing, vacuum casting). Later continued as Sola.</span><em>2023</em></div>
+      <div><b>ENTAK Accreditation Committee<i>Student representative</i></b><span>National accreditation of industrial design education, for the Industrial Designers’ Society of Turkey. Student evaluator in 2023.</span><em>2024 – 2026</em></div>
+      <div><b>Gazi Design Innovation Community<i>President</i></b><span>Design workshops, industry collaborations and team coordination. Sponsorship coordinator 2022 – 2024, supervisory board chair 2024 – 2025.</span><em>2023 – 2024</em></div>
     </div>
   </div>
 </section>
@@ -79,38 +83,67 @@
   </div>
 </footer>
 
-<script src="assets/data.js?v=13"></script>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/data.js?v=14"></script>
+<script src="assets/site.js?v=14"></script>
+<script src="assets/hero.js?v=14"></script>
 <script>
 (() => {
-/* ---------- showreel: six live prototypes, as pixels ---------- */
-const reel = [
-  ['still', 'video/reel_still.mp4?v=13', 'Still · the two-minute reset', { cells: 72, gain: 1.7, raw: true }],
-  ['hola', 'video/reel_hola.mp4?v=13', 'Hola · crew tablet, one walk', { cells: 290, gain: 8, inv: true, wide: true }],
-  ['axentra', 'video/reel_axentra.mp4?v=13', 'Axentra · handing over control', { cells: 140 }],
-  ['vodoca', 'video/vodoca_h.mp4?v=13', 'Vodoca · handlebar display', { cells: 170, gain: 3.4, at: 2, edge: true }],
-  ['vodoca', 'video/vodoca_a.mp4?v=13', 'Vodoca · companion app', { cells: 66 }],
-  ['sola', 'video/reel_sola.mp4?v=13', 'Sola · one trip out', { cells: 140, gain: 1.6 }],
-];
-/* where a prototype sits: right of the name, clear of the menu, the label and the counter; the cabin plan runs above the name (on a phone: closer, past both edges) */
-const boxOf = o => { const W = cv.clientWidth, H = cv.clientHeight; return W < 900 ? (o.wide ? [-W * 1.25, H * .2, W * 3.5, H * .44] : [W * .05, H * .17, W * .9, H * .5]) : o.wide ? [W * .04, H * .19, W * .92, H * .27] : [W * .45, H * .18, W * .51, H * .68]; };
-const hero = $('#hero'), cv = $('#reel'), D = new Reel(cv, TOUCH ? 0 : 170);
-const vids = reel.map(([k, src], i) => { const v = document.createElement('video'); v.className = 'vid'; v.muted = true; v.playsInline = true; v.loop = true; v.preload = i < 2 ? 'auto' : 'metadata'; v.src = src; v.setAttribute('muted', ''); hero.appendChild(v); return v; });
-$('#chips').innerHTML = reel.map(([k, , t], i) => `<button class="chip" data-i="${i}" data-cur="${t.split(' · ')[0]}" aria-label="Show ${t}"><i><b></b></i>${String(i + 1).padStart(2, '0')}</button>`).join('');
-const chips = $$('.chip'); let cur = 0, t0 = performance.now(); const DUR = 5200;
-function go(i) { vids[cur].pause(); cur = (i + reel.length) % reel.length; t0 = performance.now(); const v = vids[cur], at = reel[cur][3].at || 4, still = () => { v.currentTime = at; }; if (RM) { if (v.readyState) still(); else v.addEventListener('loadedmetadata', still, { once: true }); } else { v.currentTime = 0; v.play().catch(e => { if (e.name === 'NotAllowedError') still(); }); } D.glitch = RM ? 0 : 1; $('#nowK').textContent = `${String(cur + 1).padStart(2, '0')} / 06 · live prototype`; $('#nowT').textContent = reel[cur][2]; chips.forEach((c, j) => { c.classList.toggle('on', j === cur); c.setAttribute('aria-pressed', j === cur); }); vids[(cur + 1) % reel.length].preload = 'auto'; }
+/* ---------- opening: five products, one set of squares ---------- */
+/* a product stands right of the name on one common line; on a phone it stands above the name */
+const roof = () => $('#hero h1').offsetTop, fit = (w, h, dx = 0) => (W, H) => W < 900 ? [W * .06, 74, W * .88, Math.max(120, Math.min(roof() - 74 - 30, H * .5))] : [W * (.705 + dx - w / 2), H * (.785 - h), W * w, H * h];
+/* the companion looks at the pointer: its eyes, cheeks and mouth move in whole pixels of its own face */
+const CELL = 17.4, face = (c, im, it) => {
+  const g = it.gaze || (it.gaze = { x: 0, y: 0, shut: false, glad: false }), r = (x, y, w, h, f) => { c.fillStyle = f; c.fillRect(Math.round(x * CELL), Math.round(y * CELL), Math.round((x + w) * CELL) - Math.round(x * CELL), Math.round((y + h) * CELL) - Math.round(y * CELL)); };
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, it.w, it.h); c.drawImage(im, 0, 0); c.setTransform(1, 0, 0, 1, 1, 6); const skin = '#E9EDF1', ink = '#0B0C0E', X = 9.5, Y = 14;
+  r(X, Y, 2, 3, skin); r(X + 7, Y, 2, 3, skin); r(X + 1, Y + 4, 2, 1, skin); r(X + 6, Y + 4, 2, 1, skin); r(X + 4, Y + 5, 2, 1, skin);
+  const ex = X + g.x, ey = Y + g.y, mx = X + Math.sign(g.x) * Math.min(1, Math.abs(g.x)), my = Y + (g.y > 0 ? 1 : 0);
+  for (const o of [0, 7]) { if (g.shut) r(ex + o, ey + 1, 2, 1, ink); else { r(ex + o, ey, 2, 3, ink); r(ex + o, ey, 1, 1, '#FFFFFF'); } }
+  r(mx + 1, my + 4, 2, 1, '#CB9695'); r(mx + 6, my + 4, 2, 1, '#CB9695'); r(mx + 4, my + 5, 2, 1, ink); if (g.glad) { r(mx + 3, my + 4, 1, 1, ink); r(mx + 6, my + 4, 1, 1, ink); }
+};
+/* the lights each product has in its project: the seat key confirms, the truck switches on, the tail light breathes, the bracket shows where */
+const breathe = (ms, lo = 0) => s => lo + (1 - lo) * (.5 - .5 * Math.cos(s / ms * 6.283)), start = ms => s => { const k = clamp(s / ms); return k * k; };
+const show = [
+  { id: 'still', src: 'img/h_still.webp?v=14', box: fit(.3, .64), face, crisp: true, tone: [.05, 1.04, 1.5] },
+  { id: 'hola', src: 'img/h_hola.webp?v=14', box: fit(.34, .68), tone: [.06, 2.1, .92], glow: [{ at: [.728, .254, .05, .031], col: [.25, .55, 1], on: breathe(1500, .25) }] },
+  { id: 'axentra', src: 'img/h_axentra.webp?v=14', box: fit(.5, .62), tone: [.1, 1.25, 1.3], glow: [{ at: [.27, .8, .12, .09], col: [.95, .97, 1], on: start(900) }, { at: [.268, .9, .11, .1], col: [.95, .97, 1], on: start(900) }, { at: [.735, .52, .09, .04], col: [1, .25, .3], on: breathe(2400, .4) }] },
+  { id: 'vodoca', src: 'img/h_vodoca.webp?v=14', box: fit(.46, .64), tone: [.05, 1.7, 1.0], glow: [{ at: [.8, .33, .07, .055], col: [1, .12, .1], on: breathe(2200, .15) }] },
+  { id: 'sola', src: 'img/h_platform.webp?v=14', box: fit(.54, .6), tone: [.05, 1.42, 1.15], glow: [{ at: [.342, .53, .07, .075], col: [1, .55, .12], on: breathe(3000) }, { at: [.46, .287, .07, .05], col: [1, .55, .12], on: breathe(3000) }] },
+].map(o => Object.assign(o, { p: PROJECTS.find(p => p.id === o.id) }));
+const hero = $('#hero'), cv = $('#reel'), D = new Dots(cv, show), HOLD = 4600, FLY = 1300;
+$('#chips').innerHTML = show.map((o, i) => `<button class="chip" data-i="${i}" aria-label="Show ${o.p.name}"><i><b></b></i>${o.p.name}</button>`).join('');
+const chips = $$('.chip'); let cur = 0, want = -1, t0 = 0, flying = false, tf = 0, dur = FLY;
+function label(i) { const p = show[i].p; $('#now').href = `case.html?p=${p.id}`; $('#now').dataset.label = p.name.toUpperCase(); $('#nowK').textContent = p.kind; $('#nowT').textContent = p.tag; const n = $('#now'); n.classList.remove('in'); void n.offsetWidth; n.classList.add('in'); chips.forEach((c, j) => { c.classList.toggle('on', j === i); c.setAttribute('aria-pressed', j === i); }); }
+function go(i) {
+  i = (i + show.length) % show.length; if (flying) { want = i; return; } if (i === cur && D.cur >= 0) { t0 = performance.now(); return; }
+  D.load(i).then(ok => { if (!ok || flying) return; if (RM) { D.cur = i; D.next = i; D.T = 1; cur = i; label(i); return; } D.cur = D.next; D.next = i; D.T = 0; cur = i; show[i].t0 = performance.now() + FLY * .8; flying = true; dur = FLY; tf = performance.now(); label(i); D.load((i + 1) % show.length); });
+}
 chips.forEach(c => c.addEventListener('click', () => go(+c.dataset.i)));
-cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); D.mx = e.clientX - r.left; D.my = e.clientY - r.top; if (D.lx < -900) { D.lx = D.mx; D.ly = D.my; } });
-cv.addEventListener('pointerleave', () => { D.mx = D.my = -999; });
-cv.addEventListener('click', () => { const k = reel[cur][0]; Curtain.close(k.toUpperCase(), () => location.href = `case.html?p=${k}`); });
+const still = show[0]; let gx = 0, gy = 0, blink = 0, look = 0;
+function gaze(now) {
+  if (!still.img || !still.rect || (D.next !== 0 && D.cur !== 0)) return; const g = still.gaze, d = D.d, r = still.rect; let x, y, glad = false;
+  if (D.m) { const vx = D.m[0] - (r[0] + r[2] * .42), vy = D.m[1] - (r[1] + r[3] * .35); x = Math.round(clamp(vx / (330 * d), -1, 1) * 2); y = Math.round(clamp(vy / (300 * d), -1, 1)); glad = Math.hypot(vx, vy) < r[2] * .85; }
+  else { if (now > look) { look = now + 1400 + Math.random() * 1600; gx = Math.round(Math.random() * 4 - 2.6); gy = Math.random() < .25 ? 1 : 0; } x = gx; y = gy; }
+  if (now > blink + 130) blink = now + 2200 + Math.random() * 2600; const shut = now > blink;
+  if (x !== g.x || y !== g.y || shut !== g.shut || glad !== g.glad) { Object.assign(g, { x, y, shut, glad }); face(still.cx, still.img, still); D.upload(still); }
+}
+if (!TOUCH) hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); D.pointer(e.clientX - r.left, e.clientY - r.top); D.tx = (e.clientX / innerWidth - .5) * -18; D.ty = (e.clientY / innerHeight - .5) * -12; });
+/* over the product the pointer becomes a small label, and a click opens its case */
+let over = false; const near = v => { if (v === over) return; over = v; if (Cursor.el) { Cursor.el.classList.toggle('lab', v); if (v) Cursor.el.querySelector('.l').textContent = 'View case'; } };
+cv.addEventListener('pointermove', e => { const r = show[cur].rect, c = cv.getBoundingClientRect(); if (!r) return; const x = (e.clientX - c.left) * D.d, y = (e.clientY - c.top) * D.d; near(x > r[0] && x < r[0] + r[2] && y > r[1] && y < r[1] + r[3]); });
+cv.addEventListener('pointerleave', () => near(false)); addEventListener('scroll', () => near(false), { passive: true });
+hero.addEventListener('pointerleave', () => { D.pointer(null); D.tx = D.ty = 0; });
+cv.addEventListener('click', () => { if (!over && !TOUCH) return; const k = show[cur].id; Curtain.close(k.toUpperCase(), () => location.href = `case.html?p=${k}`); });
 addEventListener('resize', () => D.resize());
-go(0);
-let heroVis = true, drawn = 0; new IntersectionObserver(es => { heroVis = es[0].isIntersecting; if (heroVis && !RM) vids[cur].play().catch(() => {}); else vids[cur].pause(); }).observe(hero);
+D.resize(); label(0); D.load(0).then(() => { D.next = 0; show[0].t0 = performance.now(); D.T = RM ? 1 : 0; flying = !RM; dur = 2600; tf = performance.now() + 350; D.load(1); });
+let heroVis = true; new IntersectionObserver(es => { heroVis = es[0].isIntersecting; }).observe(hero); let pn = 0;
 onFrame(now => {
-  if (!heroVis) return;
-  const p = RM ? 1 : (now - t0) / DUR; if (p >= 1 && !RM) go(cur + 1);
-  chips.forEach((c, j) => c.querySelector('b').style.transform = `scaleX(${j < cur ? 1 : j === cur ? clamp(p) : 0})`);
-  D.glitch *= 0.88; if (now - drawn > 30) { drawn = now; if (!D.draw(vids[cur], boxOf(reel[cur][3]), reel[cur][3])) D.clear(); }
+  const dt = Math.min(60, now - pn); pn = now; if (!heroVis) { if (flying) tf += dt; else t0 += dt; return; }
+  if (flying) { D.T = clamp((now - tf) / dur); if (D.T >= 1) { flying = false; t0 = now; if (want >= 0) { const w = want; want = -1; if (w !== cur) go(w); } } else if (want >= 0) { tf -= dt * 1.6; } }
+  else if (t0 && !RM) { if (document.hidden) t0 += dt; if (now - t0 > HOLD) { t0 = now + 1e9; go(cur + 1); } }
+  const p = flying ? 0 : RM ? 1 : clamp((now - t0) / HOLD); chips.forEach((c, j) => c.querySelector('b').style.transform = `scaleX(${j === cur ? (t0 > now ? 1 : p) : 0})`);
+  /* nobody is pointing: the real product shows itself for a moment, once per product */
+  const q = p > .22 && p < .8 && !RM ? (p - .22) / .58 : -1, r = show[cur].rect; D.auto = q >= 0 && r ? [r[0] + r[2] * (.24 + .52 * q), r[1] + r[3] * (.3 + .3 * Math.sin(q * 3.14159 * .9))] : null;
+  gaze(now); D.frame(now);
   const sc = clamp(-hero.getBoundingClientRect().top / innerHeight); $('#hero .hgrid').style.transform = `translateY(${sc * 120}px)`; $('#hero .hgrid').style.opacity = 1 - sc * 1.2;
 });
 
@@ -129,7 +162,7 @@ $('#plist').innerHTML = PROJECTS.map(p => `
     <div class="acts rv"><a class="btn solid" href="case.html?p=${p.id}" data-label="${p.name.toUpperCase()}" >View case <span class="sq"></span></a><a class="btn" href="${p.live[0].url}" target="_blank" rel="noopener">Open prototype ↗</a></div>
   </div>
   <a class="pv rv" href="case.html?p=${p.id}" data-label="${p.name.toUpperCase()}" data-cur="View case">
-    <img src="${p.cover}_s.jpg?v=13" srcset="${p.cover}_s.jpg?v=13 1440w, ${p.cover}.jpg?v=13 2880w" sizes="(max-width:900px) 100vw, 64vw" alt="${p.name}, cover page" loading="lazy">
+    <img src="${p.cover}_s.jpg?v=14" srcset="${p.cover}_s.jpg?v=14 1440w, ${p.cover}.jpg?v=14 2880w" sizes="(max-width:900px) 100vw, 64vw" alt="${p.name}, cover page" loading="lazy">
     <span class="rec"><span class="sq"></span>Live prototype</span>
   </a>
 </article>`).join('');
@@ -137,6 +170,14 @@ const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
 $$('video[data-auto]').forEach(v => vio.observe(v));
 const wide = () => innerWidth > 900;
 const pvs = $$('.prow .pv'); onFrame(() => { if (RM) return; pvs.forEach(a => { const r = a.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; a.style.setProperty('--py', ((r.top + r.height / 2) / innerHeight - 0.5) * -24 + 'px'); }); });
+
+/* ---------- about: the photo is as tall as the text beside it, so both end on one line ---------- */
+const ab = $('#about'), ph = $('#about .ph'), me = $('#about .me');
+function level() {
+  ab.style.removeProperty('--pw'); if (innerWidth <= 1320) return; const full = ab.clientWidth - 2 * parseFloat(getComputedStyle(ab).paddingLeft); let lo = .3, hi = innerWidth < 1700 ? .455 : .43;
+  for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; ab.style.setProperty('--pw', full * m + 'px'); me.style.alignSelf = 'start'; if (full * m * 1800 / 1209 < me.offsetHeight) lo = m; else hi = m; } me.style.alignSelf = '';
+}
+level(); document.fonts && document.fonts.ready.then(level); addEventListener('resize', level);
 
 /* ---------- footer field + nav ---------- */
 const F = new Field($('footer.end canvas.field')); onFrame((n, t) => F.tick(t));
